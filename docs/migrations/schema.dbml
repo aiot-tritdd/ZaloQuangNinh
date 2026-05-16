@@ -1,0 +1,219 @@
+// ZaloMuseum-QN Database Schema — ERD (DBML)
+// Spec: ZAL-8 | Implementation: ZAL-15
+// Tool: https://dbdiagram.io
+
+Table tenants {
+  id          uuid [pk]
+  slug        text [unique, not null]
+  name        text [not null]
+  locale      text [not null, default: 'vi']
+  timezone    text [not null, default: 'Asia/Ho_Chi_Minh']
+  is_active   boolean [not null, default: true]
+  created_at  timestamptz [not null]
+  updated_at  timestamptz [not null]
+}
+
+Table collections {
+  id             uuid [pk]
+  tenant_id      uuid [ref: > tenants.id, not null]
+  lido_record_id text
+  slug           text [not null]
+  name           text [not null]
+  description    text
+  parent_id      uuid [ref: > collections.id]
+  sort_order     int [not null, default: 0]
+  is_published   boolean [not null, default: false]
+  created_at     timestamptz [not null]
+  updated_at     timestamptz [not null]
+
+  indexes {
+    (tenant_id, slug) [unique]
+  }
+}
+
+Table artifacts {
+  id               uuid [pk]
+  tenant_id        uuid [ref: > tenants.id, not null]
+  collection_id    uuid [ref: > collections.id]
+  // 15 Dublin Core
+  dc_title         text [not null]
+  dc_creator       text
+  dc_subject       text
+  dc_description   text
+  dc_publisher     text
+  dc_contributor   text
+  dc_date          text
+  dc_type          text
+  dc_format        text
+  dc_identifier    text
+  dc_source        text
+  dc_language      text [default: 'vi']
+  dc_relation      text
+  dc_coverage      text
+  dc_rights        text
+  // Extended
+  lido_data        jsonb
+  cidoc_crm_data   jsonb
+  tags             text[]
+  is_published     boolean [not null, default: false]
+  sort_order       int [not null, default: 0]
+  created_at       timestamptz [not null]
+  updated_at       timestamptz [not null]
+}
+
+Table artifact_translations {
+  id          uuid [pk]
+  artifact_id uuid [ref: > artifacts.id, not null]
+  locale      text [not null]
+  title       text [not null]
+  description text
+  provenance  text
+  search_vec  tsvector
+  created_at  timestamptz [not null]
+  updated_at  timestamptz [not null]
+
+  indexes {
+    (artifact_id, locale) [unique]
+  }
+}
+
+Table artifact_media {
+  id              uuid [pk]
+  artifact_id     uuid [ref: > artifacts.id, not null]
+  tenant_id       uuid [ref: > tenants.id, not null]
+  media_type      media_type [not null]
+  url             text [not null]
+  thumbnail_url   text
+  alt_text        text
+  duration_sec    int
+  file_size_bytes bigint
+  mime_type       text
+  is_primary      boolean [not null, default: false]
+  sort_order      int [not null, default: 0]
+  metadata        jsonb
+  created_at      timestamptz [not null]
+  updated_at      timestamptz [not null]
+}
+
+Table exhibitions {
+  id              uuid [pk]
+  tenant_id       uuid [ref: > tenants.id, not null]
+  slug            text [not null]
+  title           text [not null]
+  description     text
+  cover_image_url text
+  starts_at       timestamptz
+  ends_at         timestamptz
+  is_published    boolean [not null, default: false]
+  sort_order      int [not null, default: 0]
+  created_at      timestamptz [not null]
+  updated_at      timestamptz [not null]
+
+  indexes {
+    (tenant_id, slug) [unique]
+  }
+}
+
+Table beacon_devices {
+  id            uuid [pk]
+  tenant_id     uuid [ref: > tenants.id, not null]
+  uuid          uuid [not null]
+  major         int [not null]
+  minor         int [not null]
+  label         text
+  location_desc text
+  floor         int
+  latitude      double
+  longitude     double
+  battery_pct   smallint
+  last_seen_at  timestamptz
+  is_active     boolean [not null, default: true]
+  created_at    timestamptz [not null]
+  updated_at    timestamptz [not null]
+}
+
+Table exhibition_stops {
+  id            uuid [pk]
+  exhibition_id uuid [ref: > exhibitions.id, not null]
+  artifact_id   uuid [ref: > artifacts.id, not null]
+  beacon_id     uuid [ref: > beacon_devices.id]
+  stop_number   int [not null]
+  notes         text
+  created_at    timestamptz [not null]
+
+  indexes {
+    (exhibition_id, stop_number) [unique]
+  }
+}
+
+Table visitors {
+  id                   uuid [pk]
+  tenant_id            uuid [ref: > tenants.id, not null]
+  pd_full_name         text
+  pd_email             text
+  pd_phone             text
+  pd_date_of_birth     date
+  pd_nationality       text
+  pd_id_number         text
+  consent_given        boolean [not null, default: false]
+  consent_given_at     timestamptz
+  consent_version      text
+  consent_ip           inet
+  device_fingerprint   text
+  preferred_locale     text [default: 'vi']
+  created_at           timestamptz [not null]
+  updated_at           timestamptz [not null]
+}
+
+Table personal_data_consent_log {
+  id              uuid [pk]
+  tenant_id       uuid [ref: > tenants.id, not null]
+  visitor_id      uuid [ref: > visitors.id]
+  action          text [not null]
+  consent_version text [not null]
+  ip_address      inet
+  user_agent      text
+  payload         jsonb
+  occurred_at     timestamptz [not null]
+}
+
+Table visit_sessions {
+  id            uuid [pk]
+  tenant_id     uuid [ref: > tenants.id, not null]
+  visitor_id    uuid [ref: > visitors.id]
+  exhibition_id uuid [ref: > exhibitions.id]
+  started_at    timestamptz [not null]
+  ended_at      timestamptz
+  duration_sec  int
+  locale        text [default: 'vi']
+  device_type   text
+  app_version   text
+  created_at    timestamptz [not null]
+}
+
+Table beacon_events {
+  id          uuid [not null]
+  tenant_id   uuid [ref: > tenants.id, not null]
+  session_id  uuid [ref: > visit_sessions.id]
+  beacon_id   uuid [ref: > beacon_devices.id]
+  event_type  text [not null]
+  rssi        smallint
+  distance_m  decimal
+  occurred_at timestamptz [not null]
+
+  Note: 'Partitioned monthly by occurred_at'
+}
+
+Table tour_interactions {
+  id          uuid [not null]
+  tenant_id   uuid [ref: > tenants.id, not null]
+  session_id  uuid [ref: > visit_sessions.id]
+  artifact_id uuid [ref: > artifacts.id]
+  stop_id     uuid [ref: > exhibition_stops.id]
+  action      text [not null]
+  duration_sec int
+  metadata    jsonb
+  occurred_at timestamptz [not null]
+
+  Note: 'Partitioned monthly by occurred_at'
+}
