@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZaloMuseum-QN — Wireframes ZAL-12</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f5f0e8;
+    --terracotta: #c4622d;
+    --gold: #b8933a;
+    --navy: #1e2d4a;
+    --sage: #5a7a5a;
+    --blocker: #d94f3b;
+    --annotation: #6b5b45;
+    --border: #c8b99a;
+    --muted: #8a7a68;
+    --screen-bg: #faf8f4;
+    --overlay: rgba(26,20,16,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .doc-header h1 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
+  .doc-header .meta { font-size: 12px; opacity: .65; line-height: 2; text-align: right; font-family: 'DM Mono', monospace; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 500; }
+  .badge-blocker { background: var(--blocker); color: #fff; }
+  .badge-lang { background: var(--gold); color: #fff; }
+  .badge-done { background: var(--sage); color: #fff; }
+
+  /* ── Nav ── */
+  .feature-nav {
+    background: var(--ink);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .feature-nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,.5);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  .nav-btn:hover { color: #fff; }
+  .nav-btn.active { color: #fff; border-bottom-color: var(--terracotta); }
+
+  /* ── Main layout ── */
+  .feature-section { display: none; padding: 48px; }
+  .feature-section.active { display: block; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-desc { color: var(--muted); font-size: 13px; margin-bottom: 32px; line-height: 1.6; max-width: 600px; }
+
+  /* ── Wireframe grid ── */
+  .wf-grid {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .wf-col { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  .screen-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  /* ── Phone frame ── */
+  .phone {
+    width: 200px;
+    background: var(--screen-bg);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,.1);
+  }
+  .phone-notch {
+    background: var(--ink);
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phone-notch::after {
+    content: '';
+    width: 40px;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+  }
+  .phone-status {
+    background: var(--navy);
+    padding: 4px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: rgba(255,255,255,.8);
+    font-family: 'DM Mono', monospace;
+  }
+  .phone-body { padding: 10px; min-height: 300px; }
+
+  /* ── Screen components ── */
+  .wf-bar {
+    background: var(--overlay);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 9px;
+    color: var(--annotation);
+    border: 1px solid var(--border);
+  }
+  .wf-bar.primary { background: var(--navy); color: #fff; border-color: var(--navy); font-size: 10px; font-weight: 500; }
+  .wf-bar.accent { background: var(--terracotta); color: #fff; border-color: var(--terracotta); text-align: center; font-weight: 500; }
+  .wf-bar.gold { background: var(--gold); color: #fff; border-color: var(--gold); text-align: center; }
+  .wf-bar.outline { background: transparent; border: 1.5px solid var(--terracotta); color: var(--terracotta); text-align: center; }
+  .wf-placeholder {
+    background: var(--overlay);
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: var(--muted);
+    text-align: center;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .wf-row { display: flex; gap: 6px; margin-bottom: 8px; }
+  .wf-tag {
+    background: var(--overlay);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px 8px;
+    font-size: 8px;
+    color: var(--annotation);
+  }
+  .wf-tag.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+  .wf-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+  .wf-list-item {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 5px;
+    font-size: 8px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+  }
+  .wf-icon { width: 16px; height: 16px; background: var(--overlay); border-radius: 4px; display: inline-block; flex-shrink: 0; }
+  .wf-avatar { width: 24px; height: 24px; background: var(--border); border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .wf-chart {
+    background: var(--overlay);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 50px;
+  }
+  .wf-bar-chart {
+    flex: 1;
+    background: var(--navy);
+    border-radius: 2px 2px 0 0;
+    opacity: .7;
+  }
+  .wf-title { font-size: 10px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .wf-small { font-size: 7.5px; color: var(--muted); }
+  .wf-input {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 8px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .wf-input.focused { border-color: var(--navy); }
+  .wf-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .wf-tab {
+    flex: 1;
+    text-align: center;
+    padding: 4px;
+    font-size: 8px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+  }
+  .wf-tab.active { color: var(--terracotta); border-bottom-color: var(--terracotta); font-weight: 600; }
+
+  /* ── Annotations ── */
+  .annotations {
+    flex: 1;
+    min-width: 220px;
+    max-width: 360px;
+  }
+  .ann-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+  .ann-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .ann-num {
+    width: 20px;
+    height: 20px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ann-num.blocker { background: var(--blocker); }
+  .ann-text { color: var(--annotation); }
+  .ann-text strong { color: var(--ink); }
+
+  .flow-diagram {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    line-height: 2;
+  }
+  .flow-step { display: flex; align-items: center; gap: 8px; }
+  .flow-step .box { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); padding: 2px 8px; border-radius: 4px; }
+  .flow-step .arrow { color: var(--gold); }
+  .flow-step .box.highlight { background: var(--terracotta); border-color: var(--terracotta); }
+  .flow-step .box.blocker { background: var(--blocker); border-color: var(--blocker); }
+  .flow-branch { padding-left: 24px; color: rgba(255,255,255,.5); font-size: 9px; }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .lang-chip {
+    background: var(--overlay);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px;
+    font-size: 8px;
+    text-align: center;
+    color: var(--annotation);
+  }
+  .lang-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .blocker-callout {
+    background: #fff5f4;
+    border: 1.5px solid var(--blocker);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--blocker);
+    line-height: 1.5;
+  }
+  .blocker-callout strong { display: block; margin-bottom: 4px; }
+
+  .pii-callout {
+    background: #fffbf0;
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #7a6020;
+    line-height: 1.5;
+  }
+
+  .wf-bottom-nav {
+    display: flex;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+  .wf-nav-item {
+    flex: 1;
+    text-align: center;
+    font-size: 7px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+  }
+  .wf-nav-item.active { color: var(--terracotta); }
+  .wf-nav-dot { width: 18px; height: 3px; background: currentColor; border-radius: 2px; opacity: .4; }
+  .wf-nav-dot.fill { opacity: 1; }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 16px 48px;
+    background: #eee9df;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--annotation);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 12px; height: 12px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;opacity:.6;margin-bottom:4px">ZAL-12 · GĐ1 · Mid-Fidelity Wireframes</div>
+    <h1>ZaloMuseum Quảng Ninh — Feature Wireframes</h1>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="badge badge-lang">VI · EN · FR · ZH · JA</span>
+      <span class="badge badge-blocker">2 External Blockers</span>
+      <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">ATTT Level 2</span>
+      <span class="badge" style="background:rgba(255,255,255,.15);color:#fff">Zalo Mini App + Web</span>
+    </div>
+  </div>
+  <div class="meta">
+    ZAL-12 · Assigned: Frontend Engineer<br>
+    Review: CTO → CEO sign-off<br>
+    8 Features · 375px viewport
+  </div>
+</div>
+
+<nav class="feature-nav">
+  <button class="nav-btn active" onclick="show(0)">① QR Scan</button>
+  <button class="nav-btn" onclick="show(1)">② Audio Guide</button>
+  <button class="nav-btn" onclick="show(2)">③ Indoor Map ⚠</button>
+  <button class="nav-btn" onclick="show(3)">④ AR/VR Tours ⚠</button>
+  <button class="nav-btn" onclick="show(4)">⑤ Itinerary</button>
+  <button class="nav-btn" onclick="show(5)">⑥ Ticket & Pay</button>
+  <button class="nav-btn" onclick="show(6)">⑦ AI Chatbot</button>
+  <button class="nav-btn" onclick="show(7)">⑧ Analytics</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 1: QR SCAN
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section active" id="f0">
+  <div class="section-title">① QR Scan <span class="badge badge-done">Visitor-facing</span></div>
+  <div class="section-desc">Visitor scans QR code on artifact label → app fetches artifact metadata → displays info card with audio/AR links. ATTT: no PII captured, only artifact ID transmitted.</div>
+  <div class="wf-grid">
+    <!-- Screen 1: Scanner -->
+    <div class="wf-col">
+      <div class="screen-label">1A · Camera / Scanner</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>ZaloMuseum</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🔍 Quét mã QR hiện vật</div>
+          <div class="wf-placeholder" style="height:130px;border-radius:10px;background:#1a1410;color:rgba(255,255,255,.4);border-color:#444">
+            [ CAMERA VIEWFINDER ]<br><br>
+            <span style="font-size:18px;opacity:.3">⬜</span><br>
+            <span style="font-size:7px">Aim at QR code</span>
+          </div>
+          <div style="text-align:center;font-size:8px;color:var(--muted);margin-bottom:8px">Torch · Gallery · Help</div>
+          <div class="wf-bar outline">Nhập mã thủ công / Enter code</div>
+          <div class="wf-bottom-nav">
+            <div class="wf-nav-item"><div class="wf-nav-dot"></div>Home</div>
+            <div class="wf-nav-item active"><div class="wf-nav-dot fill"></div>Scan</div>
+            <div class="wf-nav-item"><div class="wf-nav-dot"></div>Map</div>
+            <div class="wf-nav-item"><div class="wf-nav-dot"></div>Guide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Scan Success -->
+    <div class="wf-col">
+      <div class="screen-label">1B · Artifact Info Card</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>ZaloMuseum</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-placeholder" style="height:80px">[ Artifact Image ]</div>
+          <div class="wf-title">Trống đồng Đông Sơn</div>
+          <div class="wf-small" style="margin-bottom:6px">Thế kỷ V–III TCN · Đồ đồng · Hall 3</div>
+          <div class="lang-grid" style="margin-bottom:8px">
+            <div class="lang-chip active">VI</div>
+            <div class="lang-chip">EN</div>
+            <div class="lang-chip">FR</div>
+            <div class="lang-chip">ZH</div>
+            <div class="lang-chip">JA</div>
+          </div>
+          <div style="font-size:8px;color:var(--annotation);margin-bottom:8px;line-height:1.5">Trống đồng là nhạc cụ nghi lễ quan trọng của văn hóa Đông Sơn, được sử dụng trong các lễ hội nông nghiệp và chiến tranh...</div>
+          <div class="wf-row">
+            <div class="wf-bar accent" style="flex:1;font-size:8px;padding:5px">🎵 Audio</div>
+            <div class="wf-bar gold" style="flex:1;font-size:8px;padding:5px">🥽 AR View</div>
+          </div>
+          <div class="wf-bar outline" style="font-size:8px">+ Add to Itinerary</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: Error state -->
+    <div class="wf-col">
+      <div class="screen-label">1C · Error / Not Found</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>ZaloMuseum</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🔍 Quét mã QR hiện vật</div>
+          <div class="wf-placeholder" style="height:90px;border:1.5px dashed var(--blocker);color:var(--blocker)">[ CAMERA ]<br>QR không hợp lệ</div>
+          <div style="text-align:center;padding:12px 0">
+            <div style="font-size:24px;margin-bottom:6px">⚠️</div>
+            <div class="wf-title">Mã không nhận ra</div>
+            <div class="wf-small">Hãy thử lại hoặc liên hệ nhân viên</div>
+          </div>
+          <div class="wf-bar accent">Thử lại / Retry</div>
+          <div class="wf-bar outline">Nhập mã thủ công</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Annotations -->
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Camera permission</strong> — Zalo Mini App uses js-sdk camera API. First-launch consent modal before 1A appears. ATTT: prompt clearly states "used to scan artifact codes only".</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Language selector (1B)</strong> — chips persist user preference via Zalo user storage. Default: device locale → VI fallback.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Artifact ID only</strong> — QR encodes artifact_id (non-PII). No location, no UID sent to server without consent. ATTT Level 2 compliant.</div></div>
+      <div class="ann-item"><div class="ann-num">4</div><div class="ann-text"><strong>AR/Audio deep links</strong> on 1B route to Feature 2 (Audio) and Feature 4 (AR) pre-loaded with this artifact_id.</div></div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Open App</div><div class="arrow">→</div><div class="box">Tab: Scan</div><div class="arrow">→</div><div class="box highlight">Camera View (1A)</div></div>
+        <div class="flow-step" style="margin-top:4px"><div class="box" style="opacity:0;pointer-events:none">─────</div><div class="arrow" style="transform:rotate(90deg)">→</div></div>
+        <div class="flow-step"><div class="box">QR Detected</div><div class="arrow">→</div><div class="box">API /artifact/{id}</div><div class="arrow">→</div><div class="box highlight">Info Card (1B)</div></div>
+        <div class="flow-branch">└ Invalid QR → Error (1C) → Retry / Manual</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 2: AUDIO GUIDE
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f1">
+  <div class="section-title">② Audio Guide <span class="badge badge-lang">5 Languages</span></div>
+  <div class="section-desc">Spoken guided tours per artifact or exhibit hall. Visitor selects language, plays narration. Offline download supported for low-connectivity zones.</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">2A · Language Select</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Audio Guide</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🎧 Thuyết minh âm thanh</div>
+          <div style="font-size:8px;color:var(--muted);margin-bottom:8px;text-align:center">Chọn ngôn ngữ / Select language</div>
+          <div class="wf-list-item" style="border-color:var(--terracotta)">🇻🇳 Tiếng Việt <span style="color:var(--terracotta);font-size:8px">✓ Active</span></div>
+          <div class="wf-list-item">🇬🇧 English</div>
+          <div class="wf-list-item">🇫🇷 Français</div>
+          <div class="wf-list-item">🇨🇳 中文</div>
+          <div class="wf-list-item">🇯🇵 日本語</div>
+          <div class="wf-bar" style="margin-top:8px;text-align:center;font-size:8px">⬇ Tải về offline</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">2B · Player</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Audio Guide</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-placeholder" style="height:60px">[ Artifact Thumbnail ]</div>
+          <div class="wf-title">Trống đồng Đông Sơn</div>
+          <div class="wf-small" style="margin-bottom:10px">Hall 3 · Track 2/8 · 🇻🇳 VI</div>
+          <!-- Progress bar -->
+          <div style="height:4px;background:var(--overlay);border-radius:2px;margin-bottom:4px;position:relative">
+            <div style="width:35%;height:100%;background:var(--terracotta);border-radius:2px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:7px;color:var(--muted);margin-bottom:10px"><span>1:12</span><span>3:25</span></div>
+          <!-- Controls -->
+          <div style="display:flex;justify-content:center;gap:16px;align-items:center;margin-bottom:10px">
+            <div style="font-size:14px">⏮</div>
+            <div style="width:32px;height:32px;background:var(--terracotta);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff">⏸</div>
+            <div style="font-size:14px">⏭</div>
+          </div>
+          <div class="wf-row" style="justify-content:center">
+            <div class="wf-tag">0.75×</div>
+            <div class="wf-tag active">1×</div>
+            <div class="wf-tag">1.5×</div>
+            <div class="wf-tag">2×</div>
+          </div>
+          <hr class="wf-divider">
+          <div class="wf-title" style="font-size:9px">Up Next</div>
+          <div class="wf-list-item"><span>Track 3 · Gốm Champa</span><span>2:10</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">2C · Hall Overview</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Audio Guide</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-tabs">
+            <div class="wf-tab active">Hall 1</div>
+            <div class="wf-tab">Hall 2</div>
+            <div class="wf-tab">Hall 3</div>
+          </div>
+          <div class="wf-small" style="margin-bottom:8px">Thời tiền sử Quảng Ninh · 8 tracks · 24 min</div>
+          <div class="wf-list-item"><span>01 · Giới thiệu</span><span style="color:var(--sage)">✓</span></div>
+          <div class="wf-list-item" style="border-color:var(--terracotta)"><span style="color:var(--terracotta)">▶ 02 · Trống đồng</span><span>1:12/3:25</span></div>
+          <div class="wf-list-item"><span>03 · Gốm Champa</span><span>2:10</span></div>
+          <div class="wf-list-item"><span>04 · Đồ trang sức</span><span>1:45</span></div>
+          <div style="text-align:center;font-size:8px;color:var(--muted);margin-top:8px">4 more tracks ↓</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Language persistence</strong> — selected language stored in Zalo user profile, applied globally across Audio Guide and all i18n strings.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Offline audio</strong> — each hall's audio pack (~15MB) downloadable before visit. Shown as "downloaded" badge. Falls back to streaming if not downloaded.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Auto-advance</strong> — optional setting: next track plays automatically when visitor moves to next exhibit (BLE-triggered, requires Feature 3).</div></div>
+      <div class="ann-item"><div class="ann-num">4</div><div class="ann-text"><strong>Accessibility</strong> — playback speed 0.75–2×. Transcript view available below player (collapsed by default).</div></div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Entry point</div><div class="arrow">→</div><div class="box highlight">Lang Select (2A)</div></div>
+        <div class="flow-branch">or: deep-link from QR card → skip 2A</div>
+        <div class="flow-step"><div class="box">Pick Hall / Track</div><div class="arrow">→</div><div class="box highlight">Player (2B)</div></div>
+        <div class="flow-branch">└ Hall overview (2C) accessible from ← back</div>
+        <div class="flow-step"><div class="box">BLE trigger</div><div class="arrow">→</div><div class="box">Auto-load next track</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 3: INDOOR MAP (BLE)
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f2">
+  <div class="section-title">③ Indoor Map (BLE) <span class="badge badge-blocker">⚠ External Blocker</span></div>
+  <div class="section-desc">BLE beacon-based indoor positioning. Visitor sees live location on floor plan, receives proximity alerts for nearby exhibits. Wireframe assumes beacons are installed.</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">3A · Floor Map</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Indoor Map</span><span>BLE ●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🗺 Bản đồ tầng 1</div>
+          <!-- Simplified floor plan -->
+          <div style="background:#eee9df;border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px;position:relative;height:130px;font-size:7px;color:var(--muted)">
+            <div style="position:absolute;top:8px;left:8px;right:8px;bottom:8px;border:1px dashed var(--border);border-radius:4px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:2px">
+              <div style="background:rgba(30,45,74,.1);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:7px">Hall 1</div>
+              <div style="background:rgba(30,45,74,.15);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:7px">Hall 2</div>
+              <div style="background:rgba(30,45,74,.1);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:7px">Hall 3</div>
+              <div style="background:rgba(30,45,74,.08);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:7px;grid-column:span 2">Lobby / Entrance</div>
+              <div style="background:rgba(30,45,74,.06);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:6px">Shop</div>
+            </div>
+            <!-- User dot -->
+            <div style="position:absolute;top:52px;left:56px;width:10px;height:10px;background:var(--terracotta);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 3px rgba(196,98,45,.3)"></div>
+            <!-- Beacon dots -->
+            <div style="position:absolute;top:20px;left:28px;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.7"></div>
+            <div style="position:absolute;top:20px;left:90px;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.7"></div>
+            <div style="position:absolute;top:20px;left:145px;width:6px;height:6px;background:var(--gold);border-radius:50%;opacity:.7"></div>
+          </div>
+          <div class="wf-row" style="font-size:7.5px;color:var(--muted);gap:12px;margin-bottom:8px">
+            <span>🔴 You</span><span>🟡 Beacon</span><span>🔵 Exhibit</span>
+          </div>
+          <div class="wf-list-item" style="border-color:var(--gold)">
+            <span>📍 Near: Trống đồng (3m)</span>
+            <span class="badge badge-done" style="font-size:7px">Tap</span>
+          </div>
+          <div class="wf-row" style="margin-top:6px">
+            <div class="wf-tag">F1</div><div class="wf-tag active">F2</div><div class="wf-tag">F3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">3B · Navigation</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Indoor Map</span><span>BLE ●</span></div>
+        <div class="phone-body">
+          <div class="wf-input focused"><span>🔍</span><span>Find exhibit…</span></div>
+          <div class="wf-placeholder" style="height:100px">[ Route overlay on floor plan ]<br><span style="font-size:8px;color:var(--terracotta)">── ── ── ▶ ──</span></div>
+          <div class="wf-bar accent" style="font-size:8px">📍 Navigate → Gốm Champa</div>
+          <div style="font-size:8px;color:var(--annotation);margin:6px 0">~40m · 3 min walk · Turn left at Hall 2</div>
+          <div class="wf-list-item"><span>Step 1: Head north to Hall 2</span></div>
+          <div class="wf-list-item"><span>Step 2: Turn left at junction B</span></div>
+          <div class="wf-list-item"><span>Step 3: Exhibit on your right</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num blocker">!</div><div class="ann-text"><strong>BLE Hardware Blocker</strong> — BLE beacons (iBeacon/Eddystone) must be physically installed by museum facilities team before this feature can be tested. Wireframe assumes hardware in place.</div></div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>BLE permission</strong> — Zalo Mini App requests Bluetooth via js-sdk. Required for positioning. Graceful fallback: static map only, no live positioning.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Proximity alerts</strong> — when visitor enters 3m radius of beacon zone, a notification surfaces exhibit name + quick-tap CTA. Dismissible. Max 1 alert per exhibit per session.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>ATTT</strong> — indoor location data is processed on-device only. No position data transmitted to backend. Only exhibit_id "triggered" events are logged (non-PII).</div></div>
+
+      <div class="blocker-callout">
+        <strong>⚠ External Blocker: BLE Hardware Installation</strong>
+        Owner: Museum Facilities Team<br>
+        Action required: Install BLE beacons in all 3 floors before UAT.<br>
+        App will degrade gracefully to static map until resolved.
+      </div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Open Map tab</div><div class="arrow">→</div><div class="box">Check BLE permission</div></div>
+        <div class="flow-branch">└ Denied → Static map only</div>
+        <div class="flow-step"><div class="box highlight">BLE scan active</div><div class="arrow">→</div><div class="box">Triangulate position</div></div>
+        <div class="flow-step"><div class="box">Proximity event</div><div class="arrow">→</div><div class="box highlight">Alert + Map pin</div></div>
+        <div class="flow-step"><div class="box">User taps exhibit</div><div class="arrow">→</div><div class="box blocker">Navigate (3B)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 4: AR/VR TOURS
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f3">
+  <div class="section-title">④ AR/VR Tours <span class="badge badge-blocker">⚠ External Blocker</span></div>
+  <div class="section-desc">AR overlay on physical artifacts + VR virtual tour of reconstructed exhibits. Shell UX only — 3D content requires 3D artists (external blocker).</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">4A · AR Mode</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>AR View</span><span>AR ●</span></div>
+        <div class="phone-body">
+          <div class="wf-placeholder" style="height:120px;background:#1a1410;color:rgba(255,255,255,.3);border-color:#333">
+            [ CAMERA + AR OVERLAY ]<br><br>
+            <span style="font-size:8px;color:var(--gold)">┌─────────────┐<br>│  [3D MODEL] │<br>│   PENDING   │<br>└─────────────┘</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:6px;justify-content:center">
+            <div class="wf-tag active">AR</div>
+            <div class="wf-tag">360°</div>
+            <div class="wf-tag">Info</div>
+          </div>
+          <div class="wf-bar" style="font-size:8px;text-align:center">Trống đồng — Reconstruct</div>
+          <div class="wf-row" style="justify-content:center;gap:12px;margin-top:6px">
+            <div style="font-size:11px">🔄</div>
+            <div style="font-size:11px">⊕</div>
+            <div style="font-size:11px">⊖</div>
+            <div style="font-size:11px">📷</div>
+          </div>
+          <div class="wf-small" style="text-align:center;margin-top:6px">Rotate · Zoom · Screenshot</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">4B · VR Tour Entry</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>VR Tours</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🥽 Tham quan ảo</div>
+          <div class="wf-list-item" style="flex-direction:column;align-items:flex-start;gap:4px;padding:8px">
+            <div class="wf-placeholder" style="height:40px;width:100%;margin:0">[ Tour thumbnail — Champa Palace ]</div>
+            <div class="wf-title">Cung điện Champa TK.X</div>
+            <div class="wf-small">360° · 8 min · VI/EN</div>
+          </div>
+          <div class="wf-list-item" style="flex-direction:column;align-items:flex-start;gap:4px;padding:8px">
+            <div class="wf-placeholder" style="height:40px;width:100%;margin:0">[ Tour thumbnail — Đông Sơn ]</div>
+            <div class="wf-title">Làng Đông Sơn</div>
+            <div class="wf-small">360° · 5 min · VI/EN/ZH</div>
+          </div>
+          <div class="wf-bar accent" style="font-size:8px;margin-top:4px">▶ Xem ngay</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num blocker">!</div><div class="ann-text"><strong>3D Content Blocker</strong> — AR 3D models and VR scene assets must be delivered by 3D artist team. Shell UX is complete; AR/VR view is a placeholder until assets arrive.</div></div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>AR trigger</strong> — entry via QR card (1B "AR View" button) or tour list (4B). Camera permission required. Falls back to 360° image if WebGL unsupported.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>VR player</strong> — WebXR or iframe embed (TBD by tech). Gyroscope enabled for device orientation. Cardboard mode optional.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Screenshot</strong> — visitor can capture AR view, saved to device gallery. Watermark with museum logo applied automatically.</div></div>
+
+      <div class="blocker-callout">
+        <strong>⚠ External Blocker: 3D Content / Art Assets</strong>
+        Owner: 3D Artist Team (external vendor)<br>
+        Required: GLB models per artifact, 360° panoramas per VR scene.<br>
+        Shell UX (nav, controls, loading states) is implementable now.
+      </div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">QR Info card</div><div class="arrow">→</div><div class="box highlight">AR Mode (4A)</div></div>
+        <div class="flow-branch">└ 3D model loads when assets available</div>
+        <div class="flow-step"><div class="box">Tour List (4B)</div><div class="arrow">→</div><div class="box">Select tour</div><div class="arrow">→</div><div class="box blocker">VR Player</div></div>
+        <div class="flow-branch">└ Blocked: awaiting 360° panorama assets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 5: PERSONALIZED ITINERARY
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f4">
+  <div class="section-title">⑤ Personalized Itinerary <span class="badge badge-done">Visitor-facing</span></div>
+  <div class="section-desc">Smart visit plan based on available time (30 min / 1 hr / 2 hr) and visitor interests. Builds an ordered route through exhibit halls.</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">5A · Time & Interest</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>My Visit</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">📋 Lên kế hoạch tham quan</div>
+          <div class="wf-small" style="margin-bottom:8px">Bạn có bao nhiêu thời gian?</div>
+          <div class="wf-row" style="justify-content:space-between">
+            <div style="flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px;text-align:center;font-size:9px;margin-right:4px">
+              <div style="font-size:16px;margin-bottom:2px">⚡</div>30 phút
+            </div>
+            <div style="flex:1;border:2px solid var(--terracotta);border-radius:8px;padding:8px;text-align:center;font-size:9px;color:var(--terracotta);margin-right:4px">
+              <div style="font-size:16px;margin-bottom:2px">⭐</div>1 giờ
+            </div>
+            <div style="flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px;text-align:center;font-size:9px;">
+              <div style="font-size:16px;margin-bottom:2px">🌟</div>2 giờ
+            </div>
+          </div>
+          <hr class="wf-divider" style="margin:10px 0">
+          <div class="wf-small" style="margin-bottom:6px">Sở thích:</div>
+          <div class="wf-row" style="flex-wrap:wrap;gap:4px">
+            <div class="wf-tag active">Lịch sử cổ đại</div>
+            <div class="wf-tag active">Gốm sứ</div>
+            <div class="wf-tag">Kiến trúc</div>
+            <div class="wf-tag">Vũ khí</div>
+            <div class="wf-tag">Trang sức</div>
+          </div>
+          <div class="wf-bar accent" style="margin-top:10px">Tạo lịch trình →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">5B · Generated Plan</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>My Visit</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">⭐ Lịch trình 1 giờ</div>
+          <div class="wf-small" style="margin-bottom:8px">6 điểm · ~58 phút · Tầng 1–2</div>
+          <!-- Timeline -->
+          <div style="position:relative;padding-left:20px">
+            <div style="position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border)"></div>
+            <div style="margin-bottom:10px;position:relative">
+              <div style="position:absolute;left:-16px;top:2px;width:8px;height:8px;background:var(--terracotta);border-radius:50%"></div>
+              <div class="wf-title" style="font-size:8px">01 · Trống đồng Đông Sơn</div>
+              <div class="wf-small">Hall 1 · 12 min</div>
+            </div>
+            <div style="margin-bottom:10px;position:relative">
+              <div style="position:absolute;left:-16px;top:2px;width:8px;height:8px;background:var(--border);border-radius:50%"></div>
+              <div class="wf-title" style="font-size:8px">02 · Bộ sưu tập gốm Champa</div>
+              <div class="wf-small">Hall 2 · 10 min</div>
+            </div>
+            <div style="margin-bottom:10px;position:relative">
+              <div style="position:absolute;left:-16px;top:2px;width:8px;height:8px;background:var(--border);border-radius:50%"></div>
+              <div class="wf-title" style="font-size:8px">03 · Đồ trang sức thời Lý</div>
+              <div class="wf-small">Hall 2 · 8 min</div>
+            </div>
+            <div style="font-size:8px;color:var(--muted)">+ 3 more…</div>
+          </div>
+          <div class="wf-bar outline" style="margin-top:8px;font-size:8px">🗺 Xem trên bản đồ</div>
+          <div class="wf-bar accent" style="font-size:8px">▶ Bắt đầu tham quan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Algorithm</strong> — itinerary sorted by: (1) interest match score, (2) spatial proximity (minimize walking), (3) time budget. Runs client-side from downloaded exhibit catalog.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Saved items</strong> — exhibits bookmarked via QR scan (1B "Add to Itinerary") are prioritized in plan generation.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>ATTT</strong> — interest selections are ephemeral (session-only) unless visitor explicitly opts into "Save my preferences" with a consent checkbox.</div></div>
+      <div class="ann-item"><div class="ann-num">4</div><div class="ann-text"><strong>BLE integration</strong> — when Feature 3 is active, itinerary auto-advances as visitor completes each stop (beacon proximity confirmation).</div></div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Tab: My Visit</div><div class="arrow">→</div><div class="box highlight">5A: Time + Interests</div></div>
+        <div class="flow-step"><div class="box">Generate tap</div><div class="arrow">→</div><div class="box">Algo runs</div><div class="arrow">→</div><div class="box highlight">5B: Plan</div></div>
+        <div class="flow-branch">└ Tap item → QR scan / audio deep link</div>
+        <div class="flow-step"><div class="box">Start visit</div><div class="arrow">→</div><div class="box">Map + Progress view</div></div>
+      </div>
+
+      <div class="pii-callout">
+        🔒 <strong>ATTT Note:</strong> Interest data is session-scoped by default. "Save preferences" requires explicit opt-in consent modal before persisting to Zalo user profile.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 6: TICKET & PAYMENT
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f5">
+  <div class="section-title">⑥ Ticket &amp; Payment <span class="badge badge-done">ZaloPay · VNPay</span></div>
+  <div class="section-desc">Online ticket purchase with ZaloPay or VNPay. ATTT Level 2: PII (name, DOB) collected only with explicit consent; QR ticket generated post-payment.</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">6A · Ticket Select</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Mua vé</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🎫 Mua vé tham quan</div>
+          <div class="wf-list-item" style="flex-direction:column;align-items:flex-start;padding:8px;gap:4px">
+            <div class="wf-title">Vé người lớn</div>
+            <div class="wf-small">≥ 18 tuổi · Toàn bộ bảo tàng</div>
+            <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+              <div style="font-size:11px;font-weight:700;color:var(--terracotta)">50.000 ₫</div>
+              <div style="display:flex;gap:6px;align-items:center">
+                <div style="width:18px;height:18px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">−</div>
+                <div style="font-size:10px;font-weight:600">1</div>
+                <div style="width:18px;height:18px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff">+</div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-list-item" style="flex-direction:column;align-items:flex-start;padding:8px;gap:4px">
+            <div class="wf-title">Vé học sinh / sinh viên</div>
+            <div class="wf-small">Xuất trình thẻ tại cổng</div>
+            <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+              <div style="font-size:11px;font-weight:700;color:var(--terracotta)">25.000 ₫</div>
+              <div style="display:flex;gap:6px;align-items:center">
+                <div style="width:18px;height:18px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">−</div>
+                <div style="font-size:10px;font-weight:600">0</div>
+                <div style="width:18px;height:18px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff">+</div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-list-item"><span>Vé trẻ em (&lt;6 tuổi)</span><span style="color:var(--sage);font-weight:600">Miễn phí</span></div>
+          <hr class="wf-divider">
+          <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:600;margin-bottom:8px"><span>Tổng cộng</span><span>50.000 ₫</span></div>
+          <div class="wf-bar accent">Tiếp tục →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">6B · Consent + Payment</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Mua vé</span><span>🔒</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🔒 Thông tin đặt vé</div>
+          <div style="background:#fffbf0;border:1px solid var(--gold);border-radius:6px;padding:8px;margin-bottom:8px;font-size:8px;color:#7a6020">
+            ☐ Tôi đồng ý cung cấp họ tên để xuất vé.<br>
+            <span style="opacity:.7">(Bắt buộc · Xem chính sách)</span>
+          </div>
+          <div class="wf-input"><span>👤</span><span>Họ và tên</span></div>
+          <div class="wf-input"><span>📅</span><span>Ngày tham quan</span></div>
+          <hr class="wf-divider">
+          <div class="wf-small" style="margin-bottom:6px">Phương thức thanh toán</div>
+          <div class="wf-list-item" style="border-color:var(--terracotta)">
+            <span>💙 ZaloPay</span>
+            <span style="color:var(--terracotta);font-size:8px">● Selected</span>
+          </div>
+          <div class="wf-list-item">
+            <span>🔴 VNPay</span>
+          </div>
+          <div class="wf-bar gold" style="margin-top:8px">Thanh toán 50.000 ₫</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">6C · E-Ticket</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Vé của tôi</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div style="text-align:center;padding:8px 0">
+            <div style="font-size:20px;margin-bottom:4px">✅</div>
+            <div class="wf-title">Thanh toán thành công</div>
+          </div>
+          <div style="background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;margin-bottom:8px">
+            <div class="wf-placeholder" style="height:60px;width:60px;margin:0 auto 6px">[ QR ]</div>
+            <div class="wf-title">BM-2026-00421</div>
+            <div class="wf-small">Nguyễn Văn A · 1 người lớn</div>
+            <div class="wf-small">17/05/2026 · Hết hạn 18:00</div>
+          </div>
+          <div class="wf-bar outline" style="font-size:8px">⬇ Lưu vào ví Zalo</div>
+          <div class="wf-bar accent" style="font-size:8px">🗺 Bắt đầu tham quan</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>ATTT Consent (6B)</strong> — name field is gated behind explicit checkbox. Cannot proceed to payment without consent. Consent record stored server-side with timestamp per ATTT Level 2.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>ZaloPay flow</strong> — app calls ZaloPay SDK, opens native payment sheet, returns result to app. No card data touches our backend.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>VNPay fallback</strong> — opens VNPay webview via Zalo js-sdk. Same return-to-app callback.</div></div>
+      <div class="ann-item"><div class="ann-num">4</div><div class="ann-text"><strong>E-ticket QR</strong> — encodes booking_id only (non-PII). Staff scans at entrance; server validates. Ticket expires at museum close time.</div></div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Ticket select (6A)</div><div class="arrow">→</div><div class="box highlight">Consent + Pay (6B)</div></div>
+        <div class="flow-branch">└ Consent checkbox required before CTA enabled</div>
+        <div class="flow-step"><div class="box">ZaloPay SDK</div><div class="arrow">→</div><div class="box">Payment result</div></div>
+        <div class="flow-branch">└ Success → 6C · Failure → retry prompt</div>
+        <div class="flow-step"><div class="box highlight">E-Ticket (6C)</div><div class="arrow">→</div><div class="box">Save to Zalo wallet</div></div>
+      </div>
+
+      <div class="pii-callout">
+        🔒 <strong>ATTT Level 2:</strong> Only name + visit date collected, behind explicit consent. Payment processed entirely by ZaloPay/VNPay — no card/bank data stored in our system.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 7: AI CHATBOT
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f6">
+  <div class="section-title">⑦ AI Chatbot <span class="badge badge-done">Visitor Q&amp;A</span></div>
+  <div class="section-desc">Conversational assistant for exhibit info, museum services, and FAQ. Responds in visitor's selected language. ATTT: chat history is session-only unless opted in.</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">7A · Chat UI</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>AI Assistant</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🤖 Trợ lý bảo tàng</div>
+          <!-- Bot message -->
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <div class="wf-avatar" style="background:var(--navy)"></div>
+            <div style="background:var(--overlay);border-radius:0 8px 8px 8px;padding:6px 8px;font-size:8px;color:var(--ink);max-width:120px;line-height:1.4">Xin chào! Tôi có thể giúp gì cho bạn hôm nay?</div>
+          </div>
+          <!-- User message -->
+          <div style="display:flex;gap:6px;margin-bottom:8px;flex-direction:row-reverse">
+            <div class="wf-avatar" style="background:var(--terracotta)"></div>
+            <div style="background:var(--terracotta);color:#fff;border-radius:8px 0 8px 8px;padding:6px 8px;font-size:8px;max-width:110px;line-height:1.4">Trống đồng là gì?</div>
+          </div>
+          <!-- Bot reply -->
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <div class="wf-avatar" style="background:var(--navy)"></div>
+            <div style="background:var(--overlay);border-radius:0 8px 8px 8px;padding:6px 8px;font-size:8px;color:var(--ink);max-width:130px;line-height:1.4">Trống đồng là nhạc cụ nghi lễ… <span style="color:var(--terracotta)">Xem thêm →</span></div>
+          </div>
+          <!-- Suggestions -->
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">
+            <div class="wf-tag" style="font-size:7px">Giờ mở cửa?</div>
+            <div class="wf-tag" style="font-size:7px">Café ở đâu?</div>
+            <div class="wf-tag" style="font-size:7px">Vé đoàn?</div>
+          </div>
+          <!-- Input -->
+          <div class="wf-input focused" style="margin-bottom:0">
+            <span style="flex:1">Nhập câu hỏi…</span>
+            <div style="width:16px;height:16px;background:var(--terracotta);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff">▶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">7B · Exhibit Deep-link</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>AI Assistant</span><span>●●●</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">🤖 Kết quả tìm kiếm</div>
+          <div style="display:flex;gap:6px;margin-bottom:8px">
+            <div class="wf-avatar" style="background:var(--navy)"></div>
+            <div style="background:var(--overlay);border-radius:0 8px 8px 8px;padding:6px 8px;font-size:8px;color:var(--ink);max-width:130px;line-height:1.4">Tìm thấy 3 hiện vật liên quan:</div>
+          </div>
+          <!-- Exhibit cards -->
+          <div class="wf-list-item" style="flex-direction:column;align-items:flex-start;gap:3px;padding:6px">
+            <div class="wf-title">Trống đồng Đông Sơn</div>
+            <div class="wf-small">Hall 1 · Artifact #A042</div>
+            <div class="wf-row" style="margin:0;gap:4px">
+              <div class="wf-tag" style="font-size:7px">📍 Navigate</div>
+              <div class="wf-tag" style="font-size:7px">🎵 Audio</div>
+            </div>
+          </div>
+          <div class="wf-list-item" style="flex-direction:column;align-items:flex-start;gap:3px;padding:6px">
+            <div class="wf-title">Trống đồng Hoàng Hạ</div>
+            <div class="wf-small">Hall 3 · Artifact #A067</div>
+            <div class="wf-row" style="margin:0;gap:4px">
+              <div class="wf-tag" style="font-size:7px">📍 Navigate</div>
+              <div class="wf-tag" style="font-size:7px">🎵 Audio</div>
+            </div>
+          </div>
+          <div class="wf-input" style="margin-top:8px">
+            <span style="flex:1">Hỏi thêm…</span>
+            <div style="width:16px;height:16px;background:var(--terracotta);border-radius:50%;font-size:8px;color:#fff;display:flex;align-items:center;justify-content:center">▶</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Language</strong> — chatbot detects input language and responds in kind. Also respects global language preference from Feature 2.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Suggested prompts</strong> — context-aware chips: if user is near Hall 2 (BLE), chips show Hall 2 exhibits. Otherwise shows general FAQ.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Deep-link results (7B)</strong> — chatbot can return structured exhibit cards with Navigate and Audio CTAs, routing to Feature 3 and Feature 2 respectively.</div></div>
+      <div class="ann-item"><div class="ann-num">4</div><div class="ann-text"><strong>ATTT</strong> — chat history is in-session memory only. Persistent history requires "Remember my conversations" opt-in. No PII should be entered in chat (prompt hint shown on first open).</div></div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Tab: Chat</div><div class="arrow">→</div><div class="box highlight">7A: Chat UI</div></div>
+        <div class="flow-step"><div class="box">User message</div><div class="arrow">→</div><div class="box">LLM API</div><div class="arrow">→</div><div class="box">Response</div></div>
+        <div class="flow-branch">└ Exhibit query → 7B: structured card results</div>
+        <div class="flow-step"><div class="box">Tap exhibit card</div><div class="arrow">→</div><div class="box">Deep link → F3/F2</div></div>
+      </div>
+
+      <div class="pii-callout">
+        🔒 <strong>ATTT Note:</strong> First-open notice: "Không nhập thông tin cá nhân vào chat. Lịch sử trò chuyện chỉ lưu trong phiên này." Persistent history = separate opt-in.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURE 8: VISITOR ANALYTICS
+═══════════════════════════════════════════════════════════ -->
+<section class="feature-section" id="f7">
+  <div class="section-title">⑧ Visitor Analytics <span class="badge" style="background:var(--navy);color:#fff">Staff Dashboard</span></div>
+  <div class="section-desc">Museum staff dashboard (web + Zalo Mini App staff view). Aggregate metrics only — no individual visitor tracking. ATTT Level 2 compliant.</div>
+  <div class="wf-grid">
+    <div class="wf-col">
+      <div class="screen-label">8A · Dashboard (Mobile)</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-status"><span>Staff · Analytics</span><span>🔒 Staff</span></div>
+        <div class="phone-body">
+          <div class="wf-bar primary">📊 Bảng điều khiển hôm nay</div>
+          <div class="wf-row" style="gap:4px;flex-wrap:wrap">
+            <div style="flex:1;background:var(--navy);color:#fff;border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:14px;font-weight:700">247</div>
+              <div style="font-size:7px;opacity:.7">Khách hôm nay</div>
+            </div>
+            <div style="flex:1;background:var(--terracotta);color:#fff;border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:14px;font-weight:700">1h 23m</div>
+              <div style="font-size:7px;opacity:.7">TG trung bình</div>
+            </div>
+          </div>
+          <div class="wf-row" style="gap:4px;flex-wrap:wrap;margin-top:4px">
+            <div style="flex:1;background:var(--sage);color:#fff;border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:14px;font-weight:700">68%</div>
+              <div style="font-size:7px;opacity:.7">Dùng Audio</div>
+            </div>
+            <div style="flex:1;background:var(--gold);color:#fff;border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:14px;font-weight:700">42%</div>
+              <div style="font-size:7px;opacity:.7">Dùng AR</div>
+            </div>
+          </div>
+          <div class="wf-title" style="margin:8px 0 4px">Khách theo giờ</div>
+          <div class="wf-chart">
+            <div class="wf-bar-chart" style="height:30%"></div>
+            <div class="wf-bar-chart" style="height:50%"></div>
+            <div class="wf-bar-chart" style="height:80%"></div>
+            <div class="wf-bar-chart" style="height:100%;opacity:.9"></div>
+            <div class="wf-bar-chart" style="height:70%"></div>
+            <div class="wf-bar-chart" style="height:55%"></div>
+            <div class="wf-bar-chart" style="height:40%"></div>
+            <div class="wf-bar-chart" style="height:20%"></div>
+          </div>
+          <div class="wf-small" style="text-align:center">8h — 17h</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-col">
+      <div class="screen-label">8B · Web Dashboard</div>
+      <div style="width:320px;background:var(--screen-bg);border:2px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)">
+        <div style="background:var(--navy);color:#fff;padding:8px 12px;font-size:9px;display:flex;justify-content:space-between">
+          <span>ZaloMuseum Analytics · Staff</span><span>17/05/2026 14:32</span>
+        </div>
+        <div style="padding:12px">
+          <!-- KPI row -->
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:11px;font-weight:700;color:var(--navy)">247</div>
+              <div style="font-size:7px;color:var(--muted)">Visitors Today</div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:11px;font-weight:700;color:var(--terracotta)">1,842</div>
+              <div style="font-size:7px;color:var(--muted)">This Week</div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:11px;font-weight:700;color:var(--sage)">83 min</div>
+              <div style="font-size:7px;color:var(--muted)">Avg. Dwell</div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px;text-align:center">
+              <div style="font-size:11px;font-weight:700;color:var(--gold)">4.6★</div>
+              <div style="font-size:7px;color:var(--muted)">Rating</div>
+            </div>
+          </div>
+          <!-- Popular exhibits -->
+          <div style="font-size:8px;font-weight:600;margin-bottom:6px;color:var(--ink)">Most Visited Exhibits</div>
+          <div style="margin-bottom:4px">
+            <div style="display:flex;justify-content:space-between;font-size:7.5px;margin-bottom:2px"><span>Trống đồng Đông Sơn</span><span>89 visits</span></div>
+            <div style="height:6px;background:var(--overlay);border-radius:3px"><div style="width:89%;height:100%;background:var(--terracotta);border-radius:3px"></div></div>
+          </div>
+          <div style="margin-bottom:4px">
+            <div style="display:flex;justify-content:space-between;font-size:7.5px;margin-bottom:2px"><span>Gốm Champa Hall 2</span><span>72 visits</span></div>
+            <div style="height:6px;background:var(--overlay);border-radius:3px"><div style="width:72%;height:100%;background:var(--navy);border-radius:3px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:7.5px;margin-bottom:2px"><span>Bộ trang sức Lý triều</span><span>58 visits</span></div>
+            <div style="height:6px;background:var(--overlay);border-radius:3px"><div style="width:58%;height:100%;background:var(--gold);border-radius:3px"></div></div>
+          </div>
+          <!-- Language usage -->
+          <div style="font-size:8px;font-weight:600;margin:8px 0 4px;color:var(--ink)">Language Usage</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;text-align:center;font-size:7px">
+            <div style="background:var(--navy);color:#fff;padding:3px;border-radius:3px">VI<br>61%</div>
+            <div style="background:#2a5a8a;color:#fff;padding:3px;border-radius:3px">EN<br>22%</div>
+            <div style="background:#3a6a9a;color:#fff;padding:3px;border-radius:3px">ZH<br>10%</div>
+            <div style="background:#4a7aaa;color:#fff;padding:3px;border-radius:3px">JA<br>5%</div>
+            <div style="background:#5a8aba;color:#fff;padding:3px;border-radius:3px">FR<br>2%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="ann-title">Annotations</div>
+      <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Aggregate only</strong> — no individual visitor records shown. All metrics are sums/averages. Staff cannot drill into individual sessions. ATTT Level 2 compliant.</div></div>
+      <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Data sources</strong> — visitor count from ticket scans (Feature 6) + door sensor if available. Dwell time from BLE beacon events. Audio/AR usage from app event logs.</div></div>
+      <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>Staff auth</strong> — dashboard accessible only to authenticated staff (Zalo business account). Separate login flow from visitor app. Role: viewer / admin.</div></div>
+      <div class="ann-item"><div class="ann-num">4</div><div class="ann-text"><strong>Language breakdown</strong> — sourced from anonymized audio guide language selection events. Helps curators prioritize translation investment.</div></div>
+      <div class="ann-item"><div class="ann-num">5</div><div class="ann-text"><strong>Export</strong> — CSV / PDF export of weekly report available to admin role. Not shown in mobile view; web-only.</div></div>
+
+      <div class="flow-diagram">
+        <div class="flow-step"><div class="box">Staff login</div><div class="arrow">→</div><div class="box highlight">8A: Mobile dash</div></div>
+        <div class="flow-branch">└ or: 8B web dashboard (browser)</div>
+        <div class="flow-step"><div class="box">Select date range</div><div class="arrow">→</div><div class="box">Filtered view</div></div>
+        <div class="flow-step"><div class="box">Admin: Export</div><div class="arrow">→</div><div class="box">CSV / PDF</div></div>
+      </div>
+
+      <div class="pii-callout">
+        🔒 <strong>ATTT Level 2:</strong> All displayed metrics are aggregate. No individual session data, no visitor identity, no location traces stored beyond anonymized zone-counts. Retention policy: 90 days aggregate, raw events deleted after 7 days.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--navy)"></div>Primary action / active state</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--terracotta)"></div>CTA / selected</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--gold)"></div>Secondary action / warning</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--blocker)"></div>External blocker</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--sage)"></div>Success / completed</div>
+  <div class="legend-item"><div class="legend-swatch" style="border:1.5px dashed var(--border);background:transparent"></div>Placeholder / TBD content</div>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.feature-section');
+  const btns = document.querySelectorAll('.nav-btn');
+  function show(i) {
+    sections.forEach((s,j) => s.classList.toggle('active', j===i));
+    btns.forEach((b,j) => b.classList.toggle('active', j===i));
+  }
+</script>
+</body>
+</html>
