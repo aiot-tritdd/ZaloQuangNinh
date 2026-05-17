@@ -18,31 +18,31 @@ routes:
   # Museum API routes — all require JWT
   - name: artifacts
     service: museum-api
-    paths: [/api/v1/artifacts]
+    paths: [/api/v1/museum/artifacts]
     methods: [GET, POST]
     strip_path: false
 
   - name: tours
     service: museum-api
-    paths: [/api/v1/tours]
+    paths: [/api/v1/museum/tours]
     methods: [GET, POST]
     strip_path: false
 
   - name: tickets
     service: museum-api
-    paths: [/api/v1/tickets]
+    paths: [/api/v1/museum/tickets]
     methods: [GET, POST]
     strip_path: false
 
   - name: visitors
     service: museum-api
-    paths: [/api/v1/visitors]
+    paths: [/api/v1/museum/visitors]
     methods: [GET, POST]
     strip_path: false
 
   - name: content
     service: museum-api
-    paths: [/api/v1/content]
+    paths: [/api/v1/museum/content]
     methods: [GET, POST]
     strip_path: false
 

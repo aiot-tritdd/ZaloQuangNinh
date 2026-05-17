@@ -29,6 +29,6 @@ app.use('/api/v1/health', healthRouter);
 app.use('/api/v1/payments', paymentsRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/admin', adminRouter);
-app.use('/api/v1', museumRouter);
+app.use('/api/v1/museum', museumRouter);
 
 export default app;
