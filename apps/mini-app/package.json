@@ -1,0 +1,18 @@
+{
+  "name": "@btqn/mini-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bảo tàng Quảng Ninh — Zalo Mini App (JS)",
+  "scripts": {
+    "dev": "echo 'Run via Zalo Mini App IDE or zmp-cli dev'",
+    "build": "echo 'Run via zmp-cli build'",
+    "lint": "eslint 'src/**/*.{js,jsx}'",
+    "test": "echo 'No unit tests configured yet — add Jest when needed'"
+  },
+  "dependencies": {
+    "zmp-sdk": "^3.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.27.0"
+  }
+}

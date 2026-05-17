@@ -1,0 +1,24 @@
+# Snyk (https://snyk.io) policy file — Bảo tàng Quảng Ninh
+# Accepted-risk registry for issues that cannot be remediated in this repo.
+# All entries must include: reason, expiry, JIRA/issue reference.
+version: v1.22.1
+
+ignore:
+  # GHSA-593m-55hh-j8gv — Prototype Pollution in @sentry/browser < 7.119.1
+  # zmp-sdk >=2.9.5 (Zalo Mini App SDK) hard-depends on the affected version.
+  # Fix path: downgrade to zmp-sdk 2.9.4, which is a breaking API change and
+  # incompatible with the Zalo Mini App platform runtime we must target.
+  # Severity: moderate (client-side only; requires an existing XSS gadget to exploit).
+  # Re-evaluate when Zalo publishes a patched zmp-sdk >=3.x release.
+  # Owner: CTO | Tracking: ZAL-26
+  GHSA-593m-55hh-j8gv:
+    - "zmp-sdk > @sentry/browser":
+        reason: >-
+          zmp-sdk >=2.9.5 transitively depends on @sentry/browser <7.119.1.
+          Remediation requires downgrading zmp-sdk to 2.9.4, which breaks
+          Zalo Mini App SDK API compatibility. Risk accepted (moderate severity,
+          client-side prototype pollution gadget only). Re-evaluate when Zalo
+          releases a patched SDK.
+        expires: "2026-12-31T00:00:00.000Z"
+
+patch: {}

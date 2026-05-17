@@ -1,0 +1,92 @@
+name: Security Pipeline
+# Gate: all three jobs must pass before merge is allowed.
+# Branch protection is enforced via scripts/setup-branch-protection.sh
+# SNYK_TOKEN: set this as a GitHub Actions repository secret.
+#   gh secret set SNYK_TOKEN --body "<token>" --repo <owner/repo>
+#   Token obtained from https://app.snyk.io/account → API Token
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  npm-audit:
+    name: npm audit (critical gate)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fail on critical npm vulnerabilities (root workspace)
+        run: npm audit --audit-level=critical
+
+      - name: Audit backend workspace
+        run: npm audit --audit-level=critical --workspace=apps/backend
+
+      - name: Audit mini-app workspace (moderate documented in .snyk)
+        # zmp-sdk transitive @sentry/browser advisory is moderate severity only.
+        # The accepted-risk entry is recorded in .snyk with expiry 2026-12-31.
+        run: npm audit --audit-level=critical --workspace=apps/mini-app
+
+  snyk:
+    name: Snyk OSS scan (critical gate)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Snyk token
+        run: |
+          if [ -z "${SNYK_TOKEN}" ]; then
+            echo "ERROR: SNYK_TOKEN secret is not configured."
+            echo "Set it with: gh secret set SNYK_TOKEN --body '<token>' --repo <owner/repo>"
+            echo "Obtain a token from: https://app.snyk.io/account → API Token"
+            exit 1
+          fi
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      - name: Run Snyk test (critical gate, .snyk policy applied)
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          # .snyk policy file at repo root is picked up automatically.
+          # Accepted risks (zmp-sdk/@sentry/browser moderate) are ignored per policy.
+          args: --severity-threshold=critical --policy-path=.snyk
+
+  trivy:
+    name: Trivy filesystem scan (critical gate)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Trivy critical scan
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: 1

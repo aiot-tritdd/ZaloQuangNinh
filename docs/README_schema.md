@@ -12,8 +12,11 @@ Migration tool: **golang-migrate** (`NNN_name.up.sql` convention).
 ## Running migrations
 
 ```bash
-# Apply all migrations in order
-for f in docs/migrations/*.up.sql; do psql "$DATABASE_URL" -f "$f"; done
+# Preferred runner (strict failure mode + ordered output)
+./scripts/run-migrations.sh
+
+# Apply all migrations in order (manual fallback)
+for f in docs/migrations/*.up.sql; do psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$f"; done
 
 # Or with golang-migrate
 migrate -path docs/migrations -database "$DATABASE_URL" up

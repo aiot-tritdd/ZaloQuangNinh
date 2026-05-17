@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZaloMuseum-QN — Wireframe Prototype</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f4f3f1;
+    --surface: #ffffff;
+    --surface-alt: #f0eeec;
+    --border: #d8d5d0;
+    --border-light: #e8e6e2;
+    --text: #1a1a1a;
+    --text-secondary: #6b6560;
+    --text-muted: #9e9890;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-hover: #1d4ed8;
+    --blocker: #dc2626;
+    --blocker-bg: #fef2f2;
+    --blocker-border: #fecaca;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --annotation: #7c3aed;
+    --annotation-bg: #f5f3ff;
+    --annotation-border: #ddd6fe;
+    --phone-width: 375px;
+    --phone-height: 680px;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --font: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === TOP BAR === */
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(12px);
+  }
+  .top-bar h1 {
+    font-size: 15px; font-weight: 600; letter-spacing: -0.3px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .top-bar h1 .badge {
+    font-size: 10px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.5px; padding: 2px 8px; border-radius: 20px;
+    background: var(--accent-light); color: var(--accent);
+  }
+  .top-bar .meta {
+    font-size: 12px; color: var(--text-muted); font-family: var(--mono);
+  }
+
+  /* === SIDEBAR === */
+  .sidebar {
+    position: fixed; top: 49px; left: 0; bottom: 0; width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 16px 0; z-index: 90;
+  }
+  .sidebar-section { padding: 0 16px; margin-bottom: 20px; }
+  .sidebar-section-title {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--text-muted); padding: 0 0 8px 0;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: var(--radius-sm);
+    cursor: pointer; font-size: 13px; font-weight: 400;
+    color: var(--text-secondary); transition: all 0.15s;
+    border: 1px solid transparent; margin-bottom: 2px;
+  }
+  .sidebar-item:hover { background: var(--surface-alt); color: var(--text); }
+  .sidebar-item.active {
+    background: var(--accent-light); color: var(--accent);
+    font-weight: 500; border-color: rgba(37,99,235,0.15);
+  }
+  .sidebar-item .num {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    width: 22px; height: 22px; display: flex; align-items: center;
+    justify-content: center; border-radius: 6px;
+    background: var(--surface-alt); flex-shrink: 0;
+  }
+  .sidebar-item.active .num { background: var(--accent); color: white; }
+  .sidebar-item .blocker-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blocker); margin-left: auto; flex-shrink: 0;
+  }
+
+  /* === MAIN === */
+  .main {
+    margin-left: 260px; margin-top: 49px; padding: 32px;
+    min-height: calc(100vh - 49px);
+  }
+
+  /* === FEATURE HEADER === */
+  .feature-header {
+    margin-bottom: 28px; max-width: 1100px;
+  }
+  .feature-header .feature-num {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .feature-header h2 {
+    font-size: 26px; font-weight: 700; letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .feature-header .desc {
+    font-size: 14px; color: var(--text-secondary); max-width: 600px;
+  }
+
+  /* === BLOCKER BANNER === */
+  .blocker-banner {
+    background: var(--blocker-bg); border: 1px solid var(--blocker-border);
+    border-radius: var(--radius-sm); padding: 12px 16px;
+    margin-bottom: 24px; max-width: 1100px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .blocker-banner .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .blocker-banner .label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--blocker); margin-bottom: 2px;
+  }
+  .blocker-banner .text { font-size: 13px; color: #991b1b; }
+
+  /* === ANNOTATION BANNER === */
+  .annotation-banner {
+    background: var(--annotation-bg); border: 1px solid var(--annotation-border);
+    border-radius: var(--radius-sm); padding: 12px 16px;
+    margin-bottom: 24px; max-width: 1100px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .annotation-banner .icon { font-size: 16px; flex-shrink: 0; }
+  .annotation-banner .label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--annotation); margin-bottom: 2px;
+  }
+  .annotation-banner .text { font-size: 13px; color: #5b21b6; }
+
+  /* === USER FLOW === */
+  .flow-container {
+    display: flex; align-items: flex-start; gap: 20px;
+    overflow-x: auto; padding-bottom: 24px; max-width: 100%;
+  }
+  .flow-arrow {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 36px; height: var(--phone-height);
+    color: var(--text-muted); font-size: 20px; flex-shrink: 0;
+    user-select: none;
+  }
+
+  /* === PHONE FRAME === */
+  .phone-frame {
+    width: var(--phone-width); min-width: var(--phone-width);
+    flex-shrink: 0;
+  }
+  .phone-label {
+    font-size: 11px; font-weight: 600; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 8px; padding-left: 4px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .phone-label .step-num {
+    font-family: var(--mono); font-size: 10px; background: var(--accent);
+    color: white; width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone-body {
+    width: 100%; height: var(--phone-height);
+    background: var(--surface); border-radius: 32px;
+    border: 2px solid var(--border); overflow: hidden;
+    box-shadow: var(--shadow-md); position: relative;
+  }
+
+  /* === PHONE INTERNALS === */
+  .status-bar {
+    height: 44px; padding: 12px 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 600;
+  }
+  .status-bar .time { font-family: var(--mono); }
+  .status-bar .icons { display: flex; gap: 4px; align-items: center; }
+  .status-bar .icons span { font-size: 12px; }
+
+  .nav-header {
+    height: 44px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .nav-header .back { font-size: 18px; color: var(--accent); cursor: pointer; width: 30px; }
+  .nav-header .title { font-size: 15px; font-weight: 600; }
+  .nav-header .action { font-size: 13px; color: var(--accent); font-weight: 500; width: 30px; text-align: right; }
+
+  .phone-content {
+    padding: 16px;
+    height: calc(var(--phone-height) - 44px - 44px - 60px);
+    overflow-y: auto;
+  }
+  .phone-content.no-nav { height: calc(var(--phone-height) - 44px - 60px); }
+  .phone-content.no-tab { height: calc(var(--phone-height) - 44px - 44px); }
+  .phone-content.full { height: calc(var(--phone-height) - 44px); padding: 0; }
+
+  .tab-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+    background: var(--surface); border-top: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 0 8px;
+  }
+  .tab-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2px; font-size: 10px; color: var(--text-muted);
+    padding: 6px 12px; border-radius: var(--radius-xs);
+  }
+  .tab-item.active { color: var(--accent); }
+  .tab-item .tab-icon { font-size: 18px; }
+
+  /* === WIREFRAME UI COMPONENTS === */
+  .w-card {
+    background: var(--surface-alt); border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm); padding: 12px; margin-bottom: 10px;
+  }
+  .w-card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .w-card-text { font-size: 12px; color: var(--text-secondary); }
+
+  .w-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; padding: 10px 20px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    border: none; transition: all 0.15s;
+  }
+  .w-btn-primary { background: var(--accent); color: white; }
+  .w-btn-primary:hover { background: var(--accent-hover); }
+  .w-btn-outline {
+    background: transparent; color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  .w-btn-block { width: 100%; }
+  .w-btn-sm { padding: 6px 14px; font-size: 12px; }
+
+  .w-input {
+    width: 100%; padding: 10px 12px; border-radius: var(--radius-xs);
+    border: 1.5px solid var(--border); font-size: 13px;
+    background: var(--surface); font-family: var(--font);
+    margin-bottom: 8px;
+  }
+  .w-input::placeholder { color: var(--text-muted); }
+
+  .w-label {
+    font-size: 11px; font-weight: 600; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 4px; display: block;
+  }
+
+  .w-placeholder {
+    background: var(--surface-alt); border: 2px dashed var(--border);
+    border-radius: var(--radius-sm); display: flex;
+    align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 13px; padding: 16px;
+  }
+
+  .w-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 20px; font-size: 11px;
+    font-weight: 500; border: 1px solid var(--border);
+    background: var(--surface); cursor: pointer;
+  }
+  .w-chip.active {
+    background: var(--accent); color: white; border-color: var(--accent);
+  }
+
+  .w-divider {
+    height: 1px; background: var(--border-light);
+    margin: 12px 0;
+  }
+
+  .w-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface-alt); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  .w-toggle {
+    width: 40px; height: 22px; border-radius: 11px;
+    background: var(--border); position: relative; cursor: pointer;
+  }
+  .w-toggle.on { background: var(--accent); }
+  .w-toggle::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: white; box-shadow: var(--shadow); transition: 0.2s;
+  }
+  .w-toggle.on::after { left: 20px; }
+
+  .w-consent-box {
+    background: var(--warning-bg); border: 1px solid #fcd34d;
+    border-radius: var(--radius-sm); padding: 10px; margin-bottom: 10px;
+  }
+  .w-consent-box .consent-title {
+    font-size: 11px; font-weight: 700; color: var(--warning);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .w-consent-box .consent-text { font-size: 11px; color: #92400e; }
+
+  .w-lang-switcher {
+    display: flex; gap: 4px; padding: 2px;
+    background: var(--surface-alt); border-radius: var(--radius-xs);
+    border: 1px solid var(--border-light);
+  }
+  .w-lang-btn {
+    padding: 4px 8px; border-radius: 4px; font-size: 10px;
+    font-weight: 600; cursor: pointer; color: var(--text-muted);
+    border: none; background: transparent;
+  }
+  .w-lang-btn.active { background: var(--accent); color: white; }
+
+  .w-progress-bar {
+    height: 4px; background: var(--border-light); border-radius: 2px;
+    overflow: hidden;
+  }
+  .w-progress-bar .fill {
+    height: 100%; background: var(--accent); border-radius: 2px;
+  }
+
+  .w-skeleton {
+    background: linear-gradient(90deg, var(--surface-alt) 25%, #e8e6e2 50%, var(--surface-alt) 75%);
+    background-size: 200% 100%;
+    border-radius: var(--radius-xs);
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  /* === ANNOTATION CALLOUT ON SCREENS === */
+  .screen-annotation {
+    position: absolute; z-index: 10;
+    background: var(--annotation); color: white;
+    font-size: 9px; font-weight: 600; padding: 3px 8px;
+    border-radius: 4px; white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  .screen-annotation::after {
+    content: ''; position: absolute; bottom: -4px; left: 12px;
+    width: 0; height: 0; border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid var(--annotation);
+  }
+  .screen-annotation.right::after { left: auto; right: 12px; }
+  .screen-annotation.blocker-ann {
+    background: var(--blocker);
+  }
+  .screen-annotation.blocker-ann::after {
+    border-top-color: var(--blocker);
+  }
+
+  /* === FLOW DIAGRAM (TEXT) === */
+  .flow-diagram {
+    max-width: 1100px; margin-top: 28px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .flow-diagram h3 {
+    font-size: 13px; font-weight: 600; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+    color: var(--text-secondary);
+  }
+  .flow-steps {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .flow-step {
+    padding: 6px 12px; border-radius: var(--radius-xs);
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .flow-step.decision {
+    background: var(--accent-light); border-color: rgba(37,99,235,0.2);
+    color: var(--accent); transform: rotate(0deg);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+    padding: 6px 20px;
+  }
+  .flow-step.consent {
+    background: var(--warning-bg); border-color: #fcd34d; color: #92400e;
+  }
+  .flow-step.blocker-step {
+    background: var(--blocker-bg); border-color: var(--blocker-border); color: #991b1b;
+  }
+  .flow-arrow-sm {
+    color: var(--text-muted); font-size: 14px; flex-shrink: 0;
+  }
+
+  /* === SECTION DIVIDER === */
+  .section-divider {
+    margin: 24px 0 12px; padding: 0;
+    max-width: 1100px;
+  }
+  .section-divider .label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-divider .label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border-light);
+  }
+
+  /* === FEATURE CONTENT SECTIONS === */
+  .feature-section { display: none; }
+  .feature-section.active { display: block; }
+
+  /* === OVERVIEW PAGE === */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px; max-width: 1100px;
+  }
+  .overview-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .overview-card:hover {
+    border-color: var(--accent); box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .overview-card .num {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    font-weight: 600; margin-bottom: 6px;
+  }
+  .overview-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .overview-card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+  .overview-card .tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .overview-card .tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    font-weight: 500;
+  }
+  .overview-card .tag.blocker {
+    background: var(--blocker-bg); color: var(--blocker);
+    border: 1px solid var(--blocker-border);
+  }
+  .overview-card .tag.i18n {
+    background: var(--annotation-bg); color: var(--annotation);
+    border: 1px solid var(--annotation-border);
+  }
+  .overview-card .tag.consent {
+    background: var(--warning-bg); color: var(--warning);
+    border: 1px solid #fcd34d;
+  }
+
+  /* === CONSTRAINTS PANEL === */
+  .constraints-panel {
+    max-width: 1100px; margin-top: 20px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .constraint-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px;
+  }
+  .constraint-card .icon { font-size: 20px; margin-bottom: 6px; }
+  .constraint-card .title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .constraint-card .desc { font-size: 12px; color: var(--text-secondary); }
+
+  /* === HIDE SCROLLBAR === */
+  .flow-container::-webkit-scrollbar { height: 6px; }
+  .flow-container::-webkit-scrollbar-track { background: transparent; }
+  .flow-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .phone-content::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <h1>
+    ZaloMuseum-QN <span class="badge">Wireframe v1.0</span>
+  </h1>
+  <div class="meta">Bao tang Quang Ninh &middot; Zalo Mini App &middot; 8 features</div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Overview</div>
+    <div class="sidebar-item active" onclick="showFeature('overview')">
+      <span class="num">*</span> All Features
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Features</div>
+    <div class="sidebar-item" onclick="showFeature('qr-scan')">
+      <span class="num">1</span> QR Scan
+    </div>
+    <div class="sidebar-item" onclick="showFeature('audio-guide')">
+      <span class="num">2</span> Audio Guide
+    </div>
+    <div class="sidebar-item" onclick="showFeature('indoor-map')">
+      <span class="num">3</span> Indoor Map
+      <span class="blocker-dot" title="External blocker"></span>
+    </div>
+    <div class="sidebar-item" onclick="showFeature('ar-vr')">
+      <span class="num">4</span> AR/VR Tours
+      <span class="blocker-dot" title="External blocker"></span>
+    </div>
+    <div class="sidebar-item" onclick="showFeature('itinerary')">
+      <span class="num">5</span> Itinerary
+    </div>
+    <div class="sidebar-item" onclick="showFeature('ticket')">
+      <span class="num">6</span> Ticket & Payment
+    </div>
+    <div class="sidebar-item" onclick="showFeature('chatbot')">
+      <span class="num">7</span> AI Chatbot
+    </div>
+    <div class="sidebar-item" onclick="showFeature('analytics')">
+      <span class="num">8</span> Analytics
+    </div>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Patterns</div>
+    <div class="sidebar-item" onclick="showFeature('patterns')">
+      <span class="num">i</span> UI Patterns
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <div class="feature-section active" id="section-overview">
+    <div class="feature-header">
+      <div class="feature-num">ZaloMuseum-QN</div>
+      <h2>Wireframe Overview</h2>
+      <p class="desc">Interactive wireframes for all 8 core features of the Bao tang Quang Ninh Mini App. Click any card to view detailed user flows.</p>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card" onclick="showFeature('qr-scan')">
+        <div class="num">Feature 01</div>
+        <h3>QR Scan</h3>
+        <p>Scan artifact QR codes to view exhibit information, images, and metadata.</p>
+        <div class="tags">
+          <span class="tag i18n">i18n: 5 langs</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('audio-guide')">
+        <div class="num">Feature 02</div>
+        <h3>Audio Guide</h3>
+        <p>Multi-language audio narration for exhibits with playback controls.</p>
+        <div class="tags">
+          <span class="tag i18n">i18n: 5 langs</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('indoor-map')">
+        <div class="num">Feature 03</div>
+        <h3>Indoor Map (BLE)</h3>
+        <p>BLE beacon-based indoor navigation with floor selection and directions.</p>
+        <div class="tags">
+          <span class="tag blocker">Blocker: BLE hardware</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('ar-vr')">
+        <div class="num">Feature 04</div>
+        <h3>AR/VR Tours</h3>
+        <p>Augmented reality exhibit overlays and virtual 360 degree tours.</p>
+        <div class="tags">
+          <span class="tag blocker">Blocker: 3D content</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('itinerary')">
+        <div class="num">Feature 05</div>
+        <h3>Personalized Itinerary</h3>
+        <p>Duration-based visit plans (30min/1hr/2hr) with route guidance.</p>
+        <div class="tags">
+          <span class="tag i18n">i18n: 5 langs</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('ticket')">
+        <div class="num">Feature 06</div>
+        <h3>Ticket & Payment</h3>
+        <p>Ticket purchase with ZaloPay/VNPay integration and e-ticket QR.</p>
+        <div class="tags">
+          <span class="tag consent">ATTT: consent flow</span>
+          <span class="tag i18n">i18n: 5 langs</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('chatbot')">
+        <div class="num">Feature 07</div>
+        <h3>AI Chatbot</h3>
+        <p>AI-powered Q&amp;A for visitor questions about exhibits and the museum.</p>
+        <div class="tags">
+          <span class="tag i18n">i18n: 5 langs</span>
+        </div>
+      </div>
+      <div class="overview-card" onclick="showFeature('analytics')">
+        <div class="num">Feature 08</div>
+        <h3>Visitor Analytics</h3>
+        <p>Staff dashboard: visitor counts, heatmaps, popular exhibits, language stats.</p>
+        <div class="tags">
+          <span class="tag consent">ATTT: staff auth</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">Hard Constraints</div></div>
+    <div class="constraints-panel">
+      <div class="constraint-card">
+        <div class="icon">📱</div>
+        <div class="title">Zalo Mini App Primary</div>
+        <div class="desc">Built with ZMP SDK. Responsive web as fallback. All screens designed for 375px mobile viewport.</div>
+      </div>
+      <div class="constraint-card">
+        <div class="icon">🌐</div>
+        <div class="title">5-Language Support</div>
+        <div class="desc">VI, EN, FR, ZH, JA. Language switcher accessible from every screen. RTL not required.</div>
+      </div>
+      <div class="constraint-card">
+        <div class="icon">🔒</div>
+        <div class="title">ATTT Level 2</div>
+        <div class="desc">Consent flow required before collecting any PII. No visitor data displayed without explicit opt-in.</div>
+      </div>
+      <div class="constraint-card">
+        <div class="icon">⚠️</div>
+        <div class="title">External Blockers</div>
+        <div class="desc">BLE hardware (Feature 3) and 3D content (Feature 4) are external dependencies. Wireframes assume availability.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. QR SCAN ==================== -->
+  <div class="feature-section" id="section-qr-scan">
+    <div class="feature-header">
+      <div class="feature-num">Feature 01</div>
+      <h2>QR Scan</h2>
+      <p class="desc">Visitors scan QR codes on museum artifacts to view detailed exhibit information including name, era, description, and images.</p>
+    </div>
+
+    <div class="annotation-banner">
+      <div class="icon">🌐</div>
+      <div>
+        <div class="label">Multi-language</div>
+        <div class="text">Artifact info cards display in the user's selected language. Language switcher available in nav header.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Scanner -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Camera Scanner</div>
+        <div class="phone-body">
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div>
+          </div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Scan QR</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content" style="background:#1a1a1a; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;">
+            <div style="position:absolute;top:8px;left:0;right:0;text-align:center;">
+              <span class="screen-annotation" style="position:relative;display:inline-block;">ZMP camera API: zmp.scanQRCode()</span>
+            </div>
+            <div style="width:220px;height:220px;border:3px solid rgba(37,99,235,0.8);border-radius:16px;position:relative;">
+              <div style="position:absolute;top:-2px;left:-2px;width:24px;height:24px;border-top:4px solid var(--accent);border-left:4px solid var(--accent);border-radius:4px 0 0 0;"></div>
+              <div style="position:absolute;top:-2px;right:-2px;width:24px;height:24px;border-top:4px solid var(--accent);border-right:4px solid var(--accent);border-radius:0 4px 0 0;"></div>
+              <div style="position:absolute;bottom:-2px;left:-2px;width:24px;height:24px;border-bottom:4px solid var(--accent);border-left:4px solid var(--accent);border-radius:0 0 0 4px;"></div>
+              <div style="position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-bottom:4px solid var(--accent);border-right:4px solid var(--accent);border-radius:0 0 4px 0;"></div>
+              <div style="position:absolute;top:50%;left:0;right:0;height:2px;background:var(--accent);opacity:0.6;animation:scanLine 2s infinite;"></div>
+            </div>
+            <p style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:20px;text-align:center;">Point camera at artifact QR code</p>
+            <div style="position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center;gap:24px;">
+              <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;">💡</div>
+              <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;">📷</div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item active"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Scanning state -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> QR Detected</div>
+        <div class="phone-body">
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div>
+          </div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Scan QR</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content" style="background:#1a1a1a; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div style="width:220px;height:220px;border:3px solid #16a34a;border-radius:16px;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:48px;">✓</div>
+            </div>
+            <p style="color:#4ade80;font-size:14px;font-weight:600;margin-top:16px;">QR Code Detected</p>
+            <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:4px;">Loading artifact info...</p>
+            <div style="width:120px;margin-top:12px;">
+              <div class="w-progress-bar"><div class="fill" style="width:70%;background:#4ade80;"></div></div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item active"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: Artifact Info -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> Artifact Detail</div>
+        <div class="phone-body" style="position:relative;">
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div>
+          </div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Artifact</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content">
+            <div class="w-placeholder" style="height:160px;margin-bottom:12px;border-style:solid;border-color:var(--border);">
+              <span>Artifact Image</span>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <span class="w-chip active">Overview</span>
+              <span class="w-chip">History</span>
+              <span class="w-chip">Related</span>
+            </div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Trong Dong Ngoc Lu</h3>
+            <p style="font-size:12px;color:var(--accent);font-weight:500;margin-bottom:8px;">Dong Son Era &middot; 500 BCE</p>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">
+              Bronze drum from the Dong Son civilization, one of the most significant artifacts in Vietnamese history. Features intricate geometric patterns...
+            </p>
+            <div class="w-divider"></div>
+            <div style="display:flex;gap:8px;">
+              <button class="w-btn w-btn-primary w-btn-sm" style="flex:1;">🎧 Audio Guide</button>
+              <button class="w-btn w-btn-outline w-btn-sm" style="flex:1;">🗺 Show on Map</button>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item active"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Open Scanner</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Point at QR</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step decision">QR Valid?</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Load Artifact</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">View Detail Card</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Audio Guide / Map Link</span>
+      </div>
+      <div class="flow-steps" style="margin-top:8px;padding-left:232px;">
+        <span class="flow-step" style="background:var(--blocker-bg);border-color:var(--blocker-border);color:#991b1b;">Invalid QR → Error Toast</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. AUDIO GUIDE ==================== -->
+  <div class="feature-section" id="section-audio-guide">
+    <div class="feature-header">
+      <div class="feature-num">Feature 02</div>
+      <h2>Audio Guide</h2>
+      <p class="desc">Multi-language audio narration for museum exhibits with full playback controls. Supports 5 languages: Vietnamese, English, French, Chinese, Japanese.</p>
+    </div>
+
+    <div class="annotation-banner">
+      <div class="icon">🌐</div>
+      <div>
+        <div class="label">Multi-language — Core Feature</div>
+        <div class="text">Language picker is the entry point. Audio content must be pre-recorded in all 5 languages. Fallback: show "Coming soon" badge for missing languages.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Language Picker -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Language Selection</div>
+        <div class="phone-body">
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div>
+          </div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Audio Guide</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">Choose Your Language</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">Select the language for audio narration</p>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;border:2px solid var(--accent);background:var(--accent-light);">
+              <div style="font-size:24px;">🇻🇳</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Tieng Viet</div><div style="font-size:11px;color:var(--text-muted);">Vietnamese</div></div>
+              <span style="color:var(--accent);">✓</span>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="font-size:24px;">🇬🇧</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:600;">English</div><div style="font-size:11px;color:var(--text-muted);">English</div></div>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="font-size:24px;">🇫🇷</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:600;">Francais</div><div style="font-size:11px;color:var(--text-muted);">French</div></div>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="font-size:24px;">🇨🇳</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:600;">中文</div><div style="font-size:11px;color:var(--text-muted);">Chinese</div></div>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="font-size:24px;">🇯🇵</div>
+              <div style="flex:1;"><div style="font-size:14px;font-weight:600;">日本語</div><div style="font-size:11px;color:var(--text-muted);">Japanese</div></div>
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-top:12px;">Continue</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item active"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Exhibit List -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> Exhibit List</div>
+        <div class="phone-body">
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div>
+          </div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Exhibits</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content">
+            <input class="w-input" placeholder="Search exhibits..." style="margin-bottom:12px;">
+            <div style="display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;">
+              <span class="w-chip active">All</span>
+              <span class="w-chip">Floor 1</span>
+              <span class="w-chip">Floor 2</span>
+              <span class="w-chip">Floor 3</span>
+            </div>
+            <div class="w-card" style="display:flex;gap:10px;align-items:center;">
+              <div style="width:50px;height:50px;border-radius:8px;background:var(--surface-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🏺</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;">Trong Dong Ngoc Lu</div>
+                <div style="font-size:11px;color:var(--text-muted);">Floor 1 &middot; 3:24</div>
+              </div>
+              <span style="color:var(--accent);font-size:16px;">▶</span>
+            </div>
+            <div class="w-card" style="display:flex;gap:10px;align-items:center;">
+              <div style="width:50px;height:50px;border-radius:8px;background:var(--surface-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">⚓</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;">Thuyen Buom Co</div>
+                <div style="font-size:11px;color:var(--text-muted);">Floor 1 &middot; 2:48</div>
+              </div>
+              <span style="color:var(--accent);font-size:16px;">▶</span>
+            </div>
+            <div class="w-card" style="display:flex;gap:10px;align-items:center;">
+              <div style="width:50px;height:50px;border-radius:8px;background:var(--surface-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🪨</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;">Da Khac Co Dai</div>
+                <div style="font-size:11px;color:var(--text-muted);">Floor 2 &middot; 4:12</div>
+              </div>
+              <span style="color:var(--accent);font-size:16px;">▶</span>
+            </div>
+            <div class="w-card" style="display:flex;gap:10px;align-items:center;">
+              <div style="width:50px;height:50px;border-radius:8px;background:var(--surface-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🎭</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:600;">Mat Na Tuan</div>
+                <div style="font-size:11px;color:var(--text-muted);">Floor 2 &middot; 1:56</div>
+              </div>
+              <span style="color:var(--accent);font-size:16px;">▶</span>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item active"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: Audio Player -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> Audio Player</div>
+        <div class="phone-body">
+          <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div>
+          </div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Now Playing</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+            <div class="w-placeholder" style="width:200px;height:200px;border-radius:16px;margin:16px 0;border-style:solid;">
+              Artifact Image
+            </div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:2px;">Trong Dong Ngoc Lu</h3>
+            <p style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Dong Son Era &middot; Floor 1</p>
+            <div class="w-lang-switcher" style="margin:8px 0 16px;">
+              <button class="w-lang-btn active">VI</button>
+              <button class="w-lang-btn">EN</button>
+              <button class="w-lang-btn">FR</button>
+              <button class="w-lang-btn">ZH</button>
+              <button class="w-lang-btn">JA</button>
+            </div>
+            <div style="width:100%;margin-bottom:8px;">
+              <div class="w-progress-bar" style="height:6px;border-radius:3px;"><div class="fill" style="width:35%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px;font-family:var(--mono);">
+                <span>1:08</span><span>3:24</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:24px;margin-top:8px;">
+              <span style="font-size:20px;color:var(--text-secondary);cursor:pointer;">⏮</span>
+              <span style="font-size:14px;color:var(--text-muted);cursor:pointer;">-15s</span>
+              <div style="width:56px;height:56px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <span style="font-size:24px;color:white;margin-left:3px;">⏸</span>
+              </div>
+              <span style="font-size:14px;color:var(--text-muted);cursor:pointer;">+15s</span>
+              <span style="font-size:20px;color:var(--text-secondary);cursor:pointer;">⏭</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:16px;">
+              <span style="font-size:14px;color:var(--text-muted);cursor:pointer;">1x</span>
+              <span style="font-size:14px;color:var(--text-muted);cursor:pointer;">🔁</span>
+              <span style="font-size:14px;color:var(--text-muted);cursor:pointer;">📋</span>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item active"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Open Audio Guide</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Select Language</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Browse Exhibits</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Tap Exhibit</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Audio Player</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step decision">Switch Lang?</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Reload Audio Track</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. INDOOR MAP ==================== -->
+  <div class="feature-section" id="section-indoor-map">
+    <div class="feature-header">
+      <div class="feature-num">Feature 03</div>
+      <h2>Indoor Map (BLE)</h2>
+      <p class="desc">BLE beacon-based indoor navigation. Visitors select a floor, see their position on the map, and get directions to exhibits.</p>
+    </div>
+
+    <div class="blocker-banner">
+      <div class="icon">⚠️</div>
+      <div>
+        <div class="label">External Blocker</div>
+        <div class="text">BLE beacon hardware installation required in museum building. Wireframe assumes beacons are installed and calibrated. Feature cannot go live until hardware is deployed.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Floor Selector -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Floor Selection</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Museum Map</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">Select Floor</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">Choose a floor to view the interactive map</p>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;border:2px solid var(--accent);">
+              <div style="width:48px;height:48px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--accent);">1F</div>
+              <div><div style="font-size:14px;font-weight:600;">Ground Floor</div><div style="font-size:11px;color:var(--text-muted);">Lobby &middot; Dong Son &middot; Ha Long</div></div>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="width:48px;height:48px;border-radius:10px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--text-secondary);">2F</div>
+              <div><div style="font-size:14px;font-weight:600;">Second Floor</div><div style="font-size:11px;color:var(--text-muted);">Maritime &middot; Mining Heritage</div></div>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="width:48px;height:48px;border-radius:10px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--text-secondary);">3F</div>
+              <div><div style="font-size:14px;font-weight:600;">Third Floor</div><div style="font-size:11px;color:var(--text-muted);">Modern History &middot; Art Gallery</div></div>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="width:48px;height:48px;border-radius:10px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--text-secondary);">RF</div>
+              <div><div style="font-size:14px;font-weight:600;">Rooftop</div><div style="font-size:11px;color:var(--text-muted);">Observation Deck &middot; Cafe</div></div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item active"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Map View -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> Interactive Map</div>
+        <div class="phone-body" style="position:relative;">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Floor 1</span>
+            <span class="action">📍</span>
+          </div>
+          <div class="phone-content" style="padding:0;position:relative;height:calc(var(--phone-height) - 44px - 44px - 60px);">
+            <div class="screen-annotation blocker-ann" style="top:8px;right:8px;">BLE: Requires beacon hardware</div>
+            <div style="width:100%;height:100%;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;position:relative;">
+              <div style="width:300px;height:360px;border:2px solid var(--border);border-radius:8px;background:white;position:relative;">
+                <div style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:600;color:var(--text-muted);">FLOOR PLAN - 1F</div>
+                <!-- Rooms -->
+                <div style="position:absolute;top:40px;left:12px;width:120px;height:80px;border:1.5px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-secondary);">Dong Son Hall</div>
+                <div style="position:absolute;top:40px;right:12px;width:120px;height:80px;border:1.5px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-secondary);">Ha Long Bay</div>
+                <div style="position:absolute;top:140px;left:12px;width:270px;height:60px;border:1.5px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-secondary);">Main Corridor</div>
+                <div style="position:absolute;bottom:60px;left:12px;width:130px;height:70px;border:1.5px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-secondary);">Lobby</div>
+                <!-- User position -->
+                <div style="position:absolute;bottom:80px;left:60px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid white;box-shadow:0 0 0 4px rgba(37,99,235,0.3);z-index:2;"></div>
+                <!-- Exhibit dots -->
+                <div style="position:absolute;top:70px;left:50px;width:8px;height:8px;border-radius:50%;background:#f59e0b;"></div>
+                <div style="position:absolute;top:60px;right:50px;width:8px;height:8px;border-radius:50%;background:#f59e0b;"></div>
+              </div>
+            </div>
+            <!-- Floor picker overlay -->
+            <div style="position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;background:white;border-radius:8px;box-shadow:var(--shadow-md);padding:4px;">
+              <div style="width:32px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-light);border-radius:4px;">1F</div>
+              <div style="width:32px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-muted);">2F</div>
+              <div style="width:32px;height:28px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-muted);">3F</div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item active"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: Navigation -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> Navigation</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Navigate</span>
+            <span class="action">✕</span>
+          </div>
+          <div class="phone-content" style="padding:0;position:relative;height:calc(var(--phone-height) - 44px - 44px - 60px);">
+            <div style="width:100%;height:65%;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:13px;color:var(--text-muted);">[ Map with route overlay ]</div>
+            </div>
+            <div style="padding:12px 16px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <div style="width:40px;height:40px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:18px;">🏺</div>
+                <div>
+                  <div style="font-size:14px;font-weight:600;">Trong Dong Ngoc Lu</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Dong Son Hall &middot; ~30m away</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:4px;margin-bottom:8px;">
+                <div style="flex:1;padding:8px;background:var(--surface-alt);border-radius:6px;text-align:center;">
+                  <div style="font-size:16px;font-weight:700;color:var(--accent);">~2 min</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Walk time</div>
+                </div>
+                <div style="flex:1;padding:8px;background:var(--surface-alt);border-radius:6px;text-align:center;">
+                  <div style="font-size:16px;font-weight:700;">30m</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Distance</div>
+                </div>
+              </div>
+              <button class="w-btn w-btn-primary w-btn-block w-btn-sm">Start Navigation</button>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item active"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Open Map</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Select Floor</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step blocker-step">BLE Positioning</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">View Map + Position</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Tap Exhibit Pin</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Route Preview</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Start Navigation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. AR/VR TOURS ==================== -->
+  <div class="feature-section" id="section-ar-vr">
+    <div class="feature-header">
+      <div class="feature-num">Feature 04</div>
+      <h2>AR/VR Tours</h2>
+      <p class="desc">Augmented reality overlays on exhibits and virtual 360-degree tours. Shell UX wireframed — 3D content pending from external artists.</p>
+    </div>
+
+    <div class="blocker-banner">
+      <div class="icon">⚠️</div>
+      <div>
+        <div class="label">External Blocker</div>
+        <div class="text">3D content (AR models, 360 panoramas) requires external 3D artists. This wireframe shows the shell UX only — placeholder content used for AR/VR viewers.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Tour Mode Selection -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Tour Mode</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">AR/VR Tours</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">Choose Experience</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">Select how you'd like to explore</p>
+            <div class="w-card" style="cursor:pointer;padding:16px;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                <div style="font-size:28px;">📱</div>
+                <div>
+                  <div style="font-size:15px;font-weight:600;">AR Mode</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Point camera at exhibit</div>
+                </div>
+              </div>
+              <p style="font-size:12px;color:var(--text-secondary);">See 3D overlays, animations, and historical context appear around real artifacts.</p>
+            </div>
+            <div class="w-card" style="cursor:pointer;padding:16px;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                <div style="font-size:28px;">🥽</div>
+                <div>
+                  <div style="font-size:15px;font-weight:600;">VR 360 Tour</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Immersive virtual walkthrough</div>
+                </div>
+              </div>
+              <p style="font-size:12px;color:var(--text-secondary);">Explore museum halls in full 360 degrees from anywhere.</p>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: AR Camera -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> AR Camera View</div>
+        <div class="phone-body" style="position:relative;">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="phone-content full" style="background:#2a2a2a;position:relative;">
+            <div class="screen-annotation blocker-ann" style="top:52px;left:8px;">3D models: pending from artists</div>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+              <div style="width:140px;height:140px;border:2px dashed rgba(255,255,255,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                <span style="font-size:48px;opacity:0.5;">🏺</span>
+              </div>
+              <p style="color:rgba(255,255,255,0.7);font-size:13px;">Point at artifact to see AR overlay</p>
+            </div>
+            <!-- AR UI overlay -->
+            <div style="position:absolute;bottom:80px;left:16px;right:16px;">
+              <div style="background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;">
+                <div style="width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;">🏺</div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:600;color:white;">Scanning...</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.5);">Move closer to artifact</div>
+                </div>
+              </div>
+            </div>
+            <div style="position:absolute;top:52px;right:12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;">✕</div>
+              <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;">📷</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: VR Viewer -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> VR 360 Viewer</div>
+        <div class="phone-body" style="position:relative;">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="phone-content full" style="background:#1a1a2e;position:relative;">
+            <div class="screen-annotation blocker-ann" style="top:52px;left:8px;">360 panoramas: pending content</div>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+              <div style="font-size:64px;margin-bottom:12px;opacity:0.4;">🌐</div>
+              <p style="color:rgba(255,255,255,0.7);font-size:13px;">360 Panorama Viewer</p>
+              <p style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:4px;">Drag to look around</p>
+            </div>
+            <!-- VR controls -->
+            <div style="position:absolute;bottom:24px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;gap:8px;">
+                <div style="padding:6px 12px;background:rgba(255,255,255,0.15);border-radius:6px;font-size:11px;color:white;font-weight:500;">Dong Son Hall</div>
+                <div style="padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:6px;font-size:11px;color:rgba(255,255,255,0.6);">Ha Long Bay</div>
+              </div>
+              <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;color:white;">⛶</div>
+            </div>
+            <!-- Hotspot indicators -->
+            <div style="position:absolute;top:45%;left:30%;width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;font-size:12px;animation:pulse 2s infinite;">ℹ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Open AR/VR</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step decision">AR or VR?</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step blocker-step">Load 3D Content</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Camera/Viewer</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Interact with Overlay</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">View Info / Screenshot</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. PERSONALIZED ITINERARY ==================== -->
+  <div class="feature-section" id="section-itinerary">
+    <div class="feature-header">
+      <div class="feature-num">Feature 05</div>
+      <h2>Personalized Itinerary</h2>
+      <p class="desc">Duration-based visit plans. Visitors choose 30min, 1hr, or 2hr visits and receive a curated exhibit route with progress tracking.</p>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Duration Picker -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Duration Selection</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Plan Your Visit</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">How much time do you have?</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:16px;">We'll create a personalized route</p>
+            <div class="w-card" style="cursor:pointer;text-align:center;padding:16px;border:2px solid var(--accent);background:var(--accent-light);">
+              <div style="font-size:28px;font-weight:700;color:var(--accent);">30 min</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Quick Highlights &middot; 5 exhibits</div>
+            </div>
+            <div class="w-card" style="cursor:pointer;text-align:center;padding:16px;">
+              <div style="font-size:28px;font-weight:700;">1 hr</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Standard Tour &middot; 12 exhibits</div>
+            </div>
+            <div class="w-card" style="cursor:pointer;text-align:center;padding:16px;">
+              <div style="font-size:28px;font-weight:700;">2 hr</div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Deep Dive &middot; 24 exhibits</div>
+            </div>
+            <div style="margin-top:12px;">
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span class="w-chip active">All topics</span>
+                <span class="w-chip">History</span>
+                <span class="w-chip">Nature</span>
+                <span class="w-chip">Art</span>
+              </div>
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-top:16px;">Generate Itinerary</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Generated Route -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> Generated Route</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Your Itinerary</span>
+            <span class="action">🗺</span>
+          </div>
+          <div class="phone-content">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <div style="font-size:14px;font-weight:600;">30-Min Highlights</div>
+                <div style="font-size:11px;color:var(--text-muted);">5 exhibits &middot; Ground Floor</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:18px;font-weight:700;color:var(--accent);">2/5</div>
+                <div style="font-size:10px;color:var(--text-muted);">completed</div>
+              </div>
+            </div>
+            <div class="w-progress-bar" style="margin-bottom:16px;"><div class="fill" style="width:40%;"></div></div>
+            <!-- Route items -->
+            <div style="position:relative;padding-left:24px;">
+              <div style="position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border-light);"></div>
+              <div style="margin-bottom:14px;position:relative;">
+                <div style="position:absolute;left:-20px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--success);border:2px solid white;"></div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:line-through;">Lobby Welcome</div>
+                <div style="font-size:11px;color:var(--success);">✓ Visited</div>
+              </div>
+              <div style="margin-bottom:14px;position:relative;">
+                <div style="position:absolute;left:-20px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--success);border:2px solid white;"></div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-muted);text-decoration:line-through;">Trong Dong Ngoc Lu</div>
+                <div style="font-size:11px;color:var(--success);">✓ Visited</div>
+              </div>
+              <div style="margin-bottom:14px;position:relative;">
+                <div style="position:absolute;left:-20px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 3px var(--accent-light);"></div>
+                <div style="font-size:13px;font-weight:600;">Ha Long Bay Model</div>
+                <div style="font-size:11px;color:var(--accent);">→ Current &middot; ~3 min walk</div>
+              </div>
+              <div style="margin-bottom:14px;position:relative;">
+                <div style="position:absolute;left:-20px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--border);border:2px solid white;"></div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">Maritime History</div>
+                <div style="font-size:11px;color:var(--text-muted);">Up next</div>
+              </div>
+              <div style="margin-bottom:4px;position:relative;">
+                <div style="position:absolute;left:-20px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--border);border:2px solid white;"></div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-secondary);">Mining Heritage</div>
+                <div style="font-size:11px;color:var(--text-muted);">Final stop</div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: Completion -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> Tour Complete</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Tour Complete</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content" style="display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;">
+            <div style="font-size:56px;margin-bottom:16px;">🎉</div>
+            <h3 style="font-size:20px;font-weight:700;margin-bottom:4px;">Tour Complete!</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px;">You visited 5 of 5 exhibits<br>in 28 minutes</p>
+            <div style="display:flex;gap:8px;margin-bottom:20px;">
+              <div style="padding:10px 16px;background:var(--surface-alt);border-radius:8px;text-align:center;">
+                <div style="font-size:18px;font-weight:700;">5</div>
+                <div style="font-size:10px;color:var(--text-muted);">Exhibits</div>
+              </div>
+              <div style="padding:10px 16px;background:var(--surface-alt);border-radius:8px;text-align:center;">
+                <div style="font-size:18px;font-weight:700;">28m</div>
+                <div style="font-size:10px;color:var(--text-muted);">Duration</div>
+              </div>
+              <div style="padding:10px 16px;background:var(--surface-alt);border-radius:8px;text-align:center;">
+                <div style="font-size:18px;font-weight:700;">1F</div>
+                <div style="font-size:10px;color:var(--text-muted);">Floors</div>
+              </div>
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-bottom:8px;">Rate Your Visit</button>
+            <button class="w-btn w-btn-outline w-btn-block">Explore More Exhibits</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Choose Duration</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Filter Topics (opt)</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Generate Route</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">View Checklist</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Navigate to Exhibit</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Mark Visited</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Completion Screen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. TICKET & PAYMENT ==================== -->
+  <div class="feature-section" id="section-ticket">
+    <div class="feature-header">
+      <div class="feature-num">Feature 06</div>
+      <h2>Ticket & Payment</h2>
+      <p class="desc">End-to-end ticket purchase flow: select tickets, enter visitor info (with ATTT consent), pay via ZaloPay or VNPay, and receive an e-ticket QR code.</p>
+    </div>
+
+    <div class="annotation-banner">
+      <div class="icon">🔒</div>
+      <div>
+        <div class="label">ATTT Level 2 — Consent Required</div>
+        <div class="text">PII collection (name, phone, email) requires explicit consent dialog before the visitor info form. Data purpose and retention policy must be displayed.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Ticket Selection -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Ticket Selection</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Buy Tickets</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content">
+            <div class="w-card" style="border:2px solid var(--accent);">
+              <div style="display:flex;justify-content:space-between;align-items:start;">
+                <div>
+                  <div style="font-size:14px;font-weight:600;">Adult Ticket</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Ages 18+</div>
+                </div>
+                <div style="font-size:16px;font-weight:700;color:var(--accent);">40,000d</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+                <div style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;">-</div>
+                <span style="font-size:16px;font-weight:600;">2</span>
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;">+</div>
+              </div>
+            </div>
+            <div class="w-card">
+              <div style="display:flex;justify-content:space-between;align-items:start;">
+                <div>
+                  <div style="font-size:14px;font-weight:600;">Student Ticket</div>
+                  <div style="font-size:11px;color:var(--text-muted);">With valid ID</div>
+                </div>
+                <div style="font-size:16px;font-weight:700;">20,000d</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+                <div style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;">-</div>
+                <span style="font-size:16px;font-weight:600;">0</span>
+                <div style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;">+</div>
+              </div>
+            </div>
+            <div class="w-card">
+              <div style="display:flex;justify-content:space-between;align-items:start;">
+                <div>
+                  <div style="font-size:14px;font-weight:600;">Child / Senior</div>
+                  <div style="font-size:11px;color:var(--text-muted);">Under 6 / Over 60</div>
+                </div>
+                <div style="font-size:16px;font-weight:700;color:var(--success);">Free</div>
+              </div>
+            </div>
+            <div class="w-divider"></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:12px;">
+              <span>Total</span><span>80,000d</span>
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block">Continue</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Consent + Visitor Info -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> Consent + Info</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Visitor Info</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content">
+            <div class="w-consent-box">
+              <div class="consent-title">🔒 ATTT Data Consent</div>
+              <div class="consent-text">We collect your name and contact for ticket issuance only. Data retained for 30 days per museum policy. <a style="color:#92400e;text-decoration:underline;">Read privacy policy</a></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                <div class="w-toggle on" style="width:36px;height:20px;min-width:36px;"></div>
+                <span style="font-size:11px;font-weight:500;color:#92400e;">I consent to data collection</span>
+              </div>
+            </div>
+            <div style="margin-bottom:6px;"><span class="w-label">Full Name</span><input class="w-input" placeholder="Nguyen Van A"></div>
+            <div style="margin-bottom:6px;"><span class="w-label">Phone</span><input class="w-input" placeholder="+84 xxx xxx xxx"></div>
+            <div style="margin-bottom:6px;"><span class="w-label">Email (optional)</span><input class="w-input" placeholder="email@example.com"></div>
+            <div style="margin-bottom:6px;"><span class="w-label">Visit Date</span><input class="w-input" type="text" placeholder="16/05/2026"></div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-top:8px;">Proceed to Payment</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: Payment -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> Payment Method</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Payment</span>
+            <span class="action"></span>
+          </div>
+          <div class="phone-content">
+            <div style="text-align:center;padding:12px 0 16px;">
+              <div style="font-size:12px;color:var(--text-muted);">Total Amount</div>
+              <div style="font-size:28px;font-weight:700;">80,000d</div>
+              <div style="font-size:11px;color:var(--text-muted);">2 x Adult Ticket</div>
+            </div>
+            <div class="w-divider"></div>
+            <span class="w-label" style="margin-bottom:8px;">Select Payment Method</span>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;border:2px solid var(--accent);">
+              <div style="width:40px;height:40px;border-radius:8px;background:#0068ff;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700;">Zalo</div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;">ZaloPay</div>
+                <div style="font-size:11px;color:var(--text-muted);">Pay within Zalo app</div>
+              </div>
+              <span style="color:var(--accent);">✓</span>
+            </div>
+            <div class="w-card" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+              <div style="width:40px;height:40px;border-radius:8px;background:#e4002b;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:700;">VNPay</div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;">VNPay</div>
+                <div style="font-size:11px;color:var(--text-muted);">Bank transfer / QR</div>
+              </div>
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-top:16px;">Pay 80,000d</button>
+            <p style="font-size:10px;color:var(--text-muted);text-align:center;margin-top:8px;">Secured by ZaloPay encryption</p>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 4: E-Ticket -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">4</span> E-Ticket</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Your Ticket</span>
+            <span class="action">↗</span>
+          </div>
+          <div class="phone-content" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+            <div style="background:var(--success-bg);color:var(--success);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:12px;">✓ Payment Successful</div>
+            <div style="width:160px;height:160px;background:var(--surface-alt);border:2px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+              <div style="width:120px;height:120px;background:repeating-conic-gradient(var(--text) 0% 25%, transparent 0% 50%) 0 0/8px 8px;border-radius:4px;opacity:0.3;"></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-muted);font-family:var(--mono);margin-bottom:12px;">BTQN-2026-051600042</div>
+            <div class="w-divider" style="width:100%;"></div>
+            <div style="width:100%;text-align:left;padding:8px 0;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="color:var(--text-muted);">Tickets</span>
+                <span style="font-weight:500;">2 x Adult</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="color:var(--text-muted);">Date</span>
+                <span style="font-weight:500;">16/05/2026</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span style="color:var(--text-muted);">Total</span>
+                <span style="font-weight:600;">80,000d</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span style="color:var(--text-muted);">Payment</span>
+                <span style="font-weight:500;">ZaloPay</span>
+              </div>
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-top:12px;">Save to Phone</button>
+            <button class="w-btn w-btn-outline w-btn-block" style="margin-top:6px;">Share Ticket</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Select Tickets</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step consent">ATTT Consent</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Enter Info</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step decision">Payment Method?</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">ZaloPay / VNPay</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">E-Ticket QR</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Save / Share</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. AI CHATBOT ==================== -->
+  <div class="feature-section" id="section-chatbot">
+    <div class="feature-header">
+      <div class="feature-num">Feature 07</div>
+      <h2>AI Chatbot</h2>
+      <p class="desc">AI-powered conversational assistant for visitor Q&A about exhibits, museum info, and navigation help. Supports all 5 languages.</p>
+    </div>
+
+    <div class="annotation-banner">
+      <div class="icon">🌐</div>
+      <div>
+        <div class="label">Multi-language Chat</div>
+        <div class="text">Chatbot auto-detects language from user input. Language can also be explicitly set via the language switcher. Responses match user's language.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Chat Welcome -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Chat Welcome</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Museum Assistant</span>
+            <span class="action">
+              <span class="w-lang-btn active" style="padding:2px 5px;font-size:9px;background:var(--accent);color:white;border-radius:3px;">VI</span>
+            </span>
+          </div>
+          <div class="phone-content" style="display:flex;flex-direction:column;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 0;">
+              <div style="width:60px;height:60px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;">🤖</div>
+              <h3 style="font-size:16px;font-weight:600;margin-bottom:4px;">Xin chao!</h3>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">I'm your museum guide. Ask me anything about exhibits, history, or the museum.</p>
+              <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
+                <div class="w-card" style="cursor:pointer;padding:10px;font-size:12px;text-align:left;">💬 Tell me about the bronze drums</div>
+                <div class="w-card" style="cursor:pointer;padding:10px;font-size:12px;text-align:left;">🕐 What are the opening hours?</div>
+                <div class="w-card" style="cursor:pointer;padding:10px;font-size:12px;text-align:left;">🗺 Where is the Ha Long exhibit?</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--border-light);">
+              <input class="w-input" placeholder="Ask a question..." style="margin:0;flex:1;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+                <span style="color:white;font-size:14px;">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item active"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Active Chat -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> Active Conversation</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">&larr;</span>
+            <span class="title">Museum Assistant</span>
+            <span class="action">⋯</span>
+          </div>
+          <div class="phone-content" style="display:flex;flex-direction:column;">
+            <div style="flex:1;overflow-y:auto;">
+              <!-- User message -->
+              <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+                <div style="max-width:75%;padding:10px 14px;background:var(--accent);color:white;border-radius:16px 16px 4px 16px;font-size:13px;">
+                  Tell me about the Dong Son bronze drums
+                </div>
+              </div>
+              <!-- Bot message -->
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <div class="w-avatar" style="width:28px;height:28px;font-size:12px;flex-shrink:0;">🤖</div>
+                <div style="max-width:75%;padding:10px 14px;background:var(--surface-alt);border-radius:16px 16px 16px 4px;font-size:13px;">
+                  The Dong Son bronze drums are among Vietnam's most treasured artifacts, dating back to 500 BCE. The Ngoc Lu drum in our collection features intricate sun patterns and scenes of daily life.
+                  <div style="margin-top:8px;padding:8px;background:var(--surface);border-radius:8px;border:1px solid var(--border-light);">
+                    <div style="font-size:11px;font-weight:600;">📍 Trong Dong Ngoc Lu</div>
+                    <div style="font-size:10px;color:var(--text-muted);">Floor 1 &middot; Dong Son Hall</div>
+                    <button class="w-btn w-btn-outline w-btn-sm" style="margin-top:6px;font-size:10px;padding:4px 10px;">View on Map →</button>
+                  </div>
+                </div>
+              </div>
+              <!-- User message -->
+              <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+                <div style="max-width:75%;padding:10px 14px;background:var(--accent);color:white;border-radius:16px 16px 4px 16px;font-size:13px;">
+                  How old is it exactly?
+                </div>
+              </div>
+              <!-- Bot typing -->
+              <div style="display:flex;gap:8px;">
+                <div class="w-avatar" style="width:28px;height:28px;font-size:12px;flex-shrink:0;">🤖</div>
+                <div style="padding:10px 14px;background:var(--surface-alt);border-radius:16px 16px 16px 4px;font-size:20px;letter-spacing:4px;color:var(--text-muted);">
+                  &bull;&bull;&bull;
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--border-light);">
+              <input class="w-input" placeholder="Ask a question..." style="margin:0;flex:1;">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">
+                <span style="color:white;font-size:14px;">↑</span>
+              </div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+            <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+            <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+            <div class="tab-item active"><span class="tab-icon">💬</span>Chat</div>
+            <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step">Open Chat</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Tap Suggestion / Type</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">AI Response</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step decision">Deep Link?</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Navigate to Feature</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. VISITOR ANALYTICS ==================== -->
+  <div class="feature-section" id="section-analytics">
+    <div class="feature-header">
+      <div class="feature-num">Feature 08</div>
+      <h2>Visitor Analytics</h2>
+      <p class="desc">Staff-only dashboard showing visitor counts, heatmaps, popular exhibits, and language distribution. Requires museum staff authentication.</p>
+    </div>
+
+    <div class="annotation-banner">
+      <div class="icon">🔒</div>
+      <div>
+        <div class="label">Staff Only — Authentication Required</div>
+        <div class="text">This dashboard is accessible only to authenticated museum staff. All displayed data is aggregated and anonymized per ATTT Level 2 requirements. No individual visitor PII is shown.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">User Flow Screens</div></div>
+    <div class="flow-container">
+      <!-- Screen 1: Staff Login -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">1</span> Staff Login</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="phone-content no-nav" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+            <div style="font-size:48px;margin-bottom:16px;">🏛</div>
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:4px;">Staff Portal</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:20px;">Bao tang Quang Ninh — Analytics</p>
+            <div style="width:100%;text-align:left;">
+              <span class="w-label">Staff Email</span>
+              <input class="w-input" placeholder="name@btqn.gov.vn">
+              <span class="w-label">Password</span>
+              <input class="w-input" type="password" placeholder="Enter password">
+            </div>
+            <button class="w-btn w-btn-primary w-btn-block" style="margin-top:12px;">Sign In</button>
+            <p style="font-size:10px;color:var(--text-muted);margin-top:12px;">🔒 ATTT Level 2 secured access</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 2: Dashboard Overview -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">2</span> Dashboard</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">☰</span>
+            <span class="title">Analytics</span>
+            <span class="action">👤</span>
+          </div>
+          <div class="phone-content" style="padding:12px;">
+            <div style="display:flex;gap:6px;margin-bottom:12px;">
+              <span class="w-chip active">Today</span>
+              <span class="w-chip">Week</span>
+              <span class="w-chip">Month</span>
+            </div>
+            <!-- KPI cards -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">
+              <div style="padding:10px;background:var(--accent-light);border-radius:8px;">
+                <div style="font-size:20px;font-weight:700;color:var(--accent);">1,247</div>
+                <div style="font-size:10px;color:var(--text-muted);">Visitors Today</div>
+              </div>
+              <div style="padding:10px;background:var(--success-bg);border-radius:8px;">
+                <div style="font-size:20px;font-weight:700;color:var(--success);">+12%</div>
+                <div style="font-size:10px;color:var(--text-muted);">vs Last Week</div>
+              </div>
+              <div style="padding:10px;background:var(--surface-alt);border-radius:8px;">
+                <div style="font-size:20px;font-weight:700;">847</div>
+                <div style="font-size:10px;color:var(--text-muted);">QR Scans</div>
+              </div>
+              <div style="padding:10px;background:var(--surface-alt);border-radius:8px;">
+                <div style="font-size:20px;font-weight:700;">52m</div>
+                <div style="font-size:10px;color:var(--text-muted);">Avg Visit Time</div>
+              </div>
+            </div>
+            <!-- Popular exhibits -->
+            <span class="w-label">Top Exhibits</span>
+            <div style="margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="font-size:11px;color:var(--text-muted);width:16px;">1</span>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:500;">Trong Dong Ngoc Lu</div>
+                  <div class="w-progress-bar" style="margin-top:3px;"><div class="fill" style="width:92%;"></div></div>
+                </div>
+                <span style="font-size:11px;font-weight:600;">342</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="font-size:11px;color:var(--text-muted);width:16px;">2</span>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:500;">Ha Long Bay Model</div>
+                  <div class="w-progress-bar" style="margin-top:3px;"><div class="fill" style="width:78%;"></div></div>
+                </div>
+                <span style="font-size:11px;font-weight:600;">289</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;color:var(--text-muted);width:16px;">3</span>
+                <div style="flex:1;">
+                  <div style="font-size:12px;font-weight:500;">Coal Mining Heritage</div>
+                  <div class="w-progress-bar" style="margin-top:3px;"><div class="fill" style="width:61%;"></div></div>
+                </div>
+                <span style="font-size:11px;font-weight:600;">226</span>
+              </div>
+            </div>
+            <!-- Language Distribution -->
+            <span class="w-label">Language Distribution</span>
+            <div style="display:flex;height:20px;border-radius:4px;overflow:hidden;">
+              <div style="width:45%;background:#2563eb;" title="Vietnamese 45%"></div>
+              <div style="width:25%;background:#7c3aed;" title="English 25%"></div>
+              <div style="width:15%;background:#d97706;" title="Chinese 15%"></div>
+              <div style="width:10%;background:#059669;" title="French 10%"></div>
+              <div style="width:5%;background:#dc2626;" title="Japanese 5%"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:10px;">
+              <span><span style="color:#2563eb;">●</span> VI 45%</span>
+              <span><span style="color:#7c3aed;">●</span> EN 25%</span>
+              <span><span style="color:#d97706;">●</span> ZH 15%</span>
+              <span><span style="color:#059669;">●</span> FR 10%</span>
+              <span><span style="color:#dc2626;">●</span> JA 5%</span>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item active"><span class="tab-icon">📊</span>Overview</div>
+            <div class="tab-item"><span class="tab-icon">🔥</span>Heatmap</div>
+            <div class="tab-item"><span class="tab-icon">📈</span>Trends</div>
+            <div class="tab-item"><span class="tab-icon">⚙</span>Settings</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Screen 3: Heatmap -->
+      <div class="phone-frame">
+        <div class="phone-label"><span class="step-num">3</span> Heatmap View</div>
+        <div class="phone-body">
+          <div class="status-bar"><span class="time">9:41</span><div class="icons"><span>&#9679;</span><span>&#9679;</span><span>&#9679;</span></div></div>
+          <div class="nav-header">
+            <span class="back">☰</span>
+            <span class="title">Heatmap</span>
+            <span class="action">👤</span>
+          </div>
+          <div class="phone-content" style="padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="w-label" style="margin:0;">Floor 1 — Live</span>
+              <div style="display:flex;gap:2px;">
+                <div style="padding:3px 8px;background:var(--accent);color:white;border-radius:4px;font-size:10px;font-weight:600;">1F</div>
+                <div style="padding:3px 8px;background:var(--surface-alt);border-radius:4px;font-size:10px;font-weight:500;color:var(--text-muted);">2F</div>
+                <div style="padding:3px 8px;background:var(--surface-alt);border-radius:4px;font-size:10px;font-weight:500;color:var(--text-muted);">3F</div>
+              </div>
+            </div>
+            <div style="width:100%;height:280px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;position:relative;overflow:hidden;">
+              <div style="position:absolute;top:8px;left:8px;font-size:9px;color:var(--text-muted);">FLOOR PLAN — HEATMAP OVERLAY</div>
+              <!-- Heat zones -->
+              <div style="position:absolute;top:40px;left:20px;width:100px;height:70px;background:radial-gradient(circle,rgba(239,68,68,0.4),transparent);border-radius:50%;"></div>
+              <div style="position:absolute;top:80px;right:40px;width:80px;height:80px;background:radial-gradient(circle,rgba(245,158,11,0.4),transparent);border-radius:50%;"></div>
+              <div style="position:absolute;bottom:60px;left:60px;width:120px;height:60px;background:radial-gradient(circle,rgba(239,68,68,0.6),transparent);border-radius:50%;"></div>
+              <div style="position:absolute;bottom:40px;right:20px;width:70px;height:70px;background:radial-gradient(circle,rgba(34,197,94,0.3),transparent);border-radius:50%;"></div>
+              <!-- Legend -->
+              <div style="position:absolute;bottom:8px;left:8px;display:flex;gap:8px;font-size:9px;">
+                <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(239,68,68,0.6);"></span> High</span>
+                <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(245,158,11,0.4);"></span> Med</span>
+                <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:rgba(34,197,94,0.3);"></span> Low</span>
+              </div>
+            </div>
+            <div style="margin-top:10px;padding:10px;background:var(--surface-alt);border-radius:8px;">
+              <div style="font-size:12px;font-weight:600;margin-bottom:4px;">Congestion Alert</div>
+              <div style="font-size:11px;color:var(--text-secondary);">Dong Son Hall at 85% capacity. Consider directing visitors to Floor 2.</div>
+            </div>
+          </div>
+          <div class="tab-bar">
+            <div class="tab-item"><span class="tab-icon">📊</span>Overview</div>
+            <div class="tab-item active"><span class="tab-icon">🔥</span>Heatmap</div>
+            <div class="tab-item"><span class="tab-icon">📈</span>Trends</div>
+            <div class="tab-item"><span class="tab-icon">⚙</span>Settings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-diagram">
+      <h3>📐 User Flow Diagram</h3>
+      <div class="flow-steps">
+        <span class="flow-step consent">Staff Login</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Dashboard KPIs</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step decision">View?</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Heatmap / Trends / Exhibits</span>
+        <span class="flow-arrow-sm">→</span>
+        <span class="flow-step">Filter / Export</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UI PATTERNS ==================== -->
+  <div class="feature-section" id="section-patterns">
+    <div class="feature-header">
+      <div class="feature-num">Shared Patterns</div>
+      <h2>UI Patterns & Annotations</h2>
+      <p class="desc">Reusable UI patterns applied across all features: language switcher, consent flows, navigation, and external blocker marking.</p>
+    </div>
+
+    <div class="section-divider"><div class="label">Language Switcher Pattern</div></div>
+    <div style="max-width:1100px;display:flex;gap:20px;flex-wrap:wrap;">
+      <div class="w-card" style="flex:1;min-width:280px;">
+        <div class="w-card-title">Compact Switcher (Header)</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Used in nav header for quick access. Shows current language as a small badge.</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:var(--text-muted);">Example:</span>
+          <div class="w-lang-switcher">
+            <button class="w-lang-btn active">VI</button>
+            <button class="w-lang-btn">EN</button>
+            <button class="w-lang-btn">FR</button>
+            <button class="w-lang-btn">ZH</button>
+            <button class="w-lang-btn">JA</button>
+          </div>
+        </div>
+      </div>
+      <div class="w-card" style="flex:1;min-width:280px;">
+        <div class="w-card-title">Full Language Picker</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Used for Audio Guide entry and Settings. Shows flag + native name + English name.</div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px;background:var(--surface-alt);border-radius:6px;">
+          <span>🇻🇳</span>
+          <div><div style="font-size:12px;font-weight:600;">Tieng Viet</div><div style="font-size:10px;color:var(--text-muted);">Vietnamese</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">Consent Flow Pattern (ATTT Level 2)</div></div>
+    <div style="max-width:1100px;">
+      <div class="w-card">
+        <div class="w-card-title">Data Consent Component</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Required before ANY PII collection. Used in: Ticket & Payment (Feature 6), Staff Analytics login (Feature 8).</div>
+        <div class="w-consent-box" style="margin:0;">
+          <div class="consent-title">🔒 ATTT Data Consent</div>
+          <div class="consent-text">Purpose statement + data retention policy + link to full privacy policy. User must explicitly toggle consent ON before proceeding.</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+            <div class="w-toggle" style="width:36px;height:20px;min-width:36px;"></div>
+            <span style="font-size:11px;font-weight:500;color:#92400e;">I consent to data collection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">External Blocker Marking</div></div>
+    <div style="max-width:1100px;display:flex;gap:20px;flex-wrap:wrap;">
+      <div class="w-card" style="flex:1;min-width:280px;">
+        <div class="w-card-title">Page-Level Banner</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Full-width banner at top of feature section.</div>
+        <div class="blocker-banner" style="margin:0;">
+          <div class="icon">⚠️</div>
+          <div>
+            <div class="label">External Blocker</div>
+            <div class="text">Description of the blocking dependency and its impact.</div>
+          </div>
+        </div>
+      </div>
+      <div class="w-card" style="flex:1;min-width:280px;">
+        <div class="w-card-title">Screen-Level Annotation</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Small red label overlaid on specific screens.</div>
+        <div style="position:relative;padding:20px;background:var(--surface-alt);border-radius:8px;">
+          <div class="screen-annotation blocker-ann" style="position:relative;display:inline-block;">BLE: Requires beacon hardware</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"><div class="label">Tab Bar Navigation</div></div>
+    <div style="max-width:1100px;">
+      <div class="w-card">
+        <div class="w-card-title">Visitor Tab Bar (5 tabs)</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Primary navigation for visitor-facing features. Present on all visitor screens.</div>
+        <div style="display:flex;align-items:center;justify-content:space-around;padding:8px;background:var(--surface-alt);border-radius:8px;">
+          <div class="tab-item"><span class="tab-icon">📷</span>Scan</div>
+          <div class="tab-item"><span class="tab-icon">🎧</span>Audio</div>
+          <div class="tab-item"><span class="tab-icon">🗺</span>Map</div>
+          <div class="tab-item"><span class="tab-icon">💬</span>Chat</div>
+          <div class="tab-item"><span class="tab-icon">👤</span>Me</div>
+        </div>
+      </div>
+      <div class="w-card" style="margin-top:10px;">
+        <div class="w-card-title">Staff Tab Bar (4 tabs)</div>
+        <div class="w-card-text" style="margin-bottom:10px;">Separate navigation for the analytics dashboard. Staff-only feature.</div>
+        <div style="display:flex;align-items:center;justify-content:space-around;padding:8px;background:var(--surface-alt);border-radius:8px;">
+          <div class="tab-item"><span class="tab-icon">📊</span>Overview</div>
+          <div class="tab-item"><span class="tab-icon">🔥</span>Heatmap</div>
+          <div class="tab-item"><span class="tab-icon">📈</span>Trends</div>
+          <div class="tab-item"><span class="tab-icon">⚙</span>Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  @keyframes scanLine {
+    0%, 100% { transform: translateY(-80px); }
+    50% { transform: translateY(80px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+  }
+</style>
+
+<script>
+function showFeature(id) {
+  document.querySelectorAll('.feature-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+
+  const section = document.getElementById('section-' + id);
+  if (section) section.classList.add('active');
+
+  const items = document.querySelectorAll('.sidebar-item');
+  const map = {
+    'overview': 0, 'qr-scan': 1, 'audio-guide': 2, 'indoor-map': 3,
+    'ar-vr': 4, 'itinerary': 5, 'ticket': 6, 'chatbot': 7,
+    'analytics': 8, 'patterns': 9
+  };
+  if (map[id] !== undefined && items[map[id]]) {
+    items[map[id]].classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

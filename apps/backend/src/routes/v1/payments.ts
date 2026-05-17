@@ -26,10 +26,15 @@ export const __paymentsTestUtils = {
 };
 
 function getRawBody(req: Request): string {
-  return ((req as Request & { rawBody?: string }).rawBody ?? '');
+  return (req as Request & { rawBody?: string }).rawBody ?? '';
 }
 
-function verifySignature(payload: string, secret: string, receivedSignature: string, algorithm: 'sha256' | 'sha512'): boolean {
+function verifySignature(
+  payload: string,
+  secret: string,
+  receivedSignature: string,
+  algorithm: 'sha256' | 'sha512',
+): boolean {
   const expected = crypto.createHmac(algorithm, secret).update(payload).digest('hex');
   const expectedBuf = Buffer.from(expected, 'hex');
   const receivedBuf = Buffer.from(receivedSignature, 'hex');

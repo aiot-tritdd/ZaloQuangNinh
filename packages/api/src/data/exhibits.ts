@@ -1,0 +1,225 @@
+import { Exhibit } from '../types/exhibit';
+
+/** Seed data — Quảng Ninh Museum exhibits (mock for milestone 1) */
+export const EXHIBITS: Exhibit[] = [
+  {
+    id: '1',
+    slug: 'trong-dong-dong-son',
+    dublinCore: {
+      identifier: 'QNM-001',
+      title: 'Trống Đồng Đông Sơn',
+      creator: 'Văn hóa Đông Sơn',
+      subject: ['đồng thau', 'nhạc khí', 'văn hóa Đông Sơn'],
+      description:
+        'Trống đồng Đông Sơn là biểu tượng văn hóa nổi bật của người Việt cổ, được sử dụng trong các nghi lễ tôn giáo và hội hè. Trống có niên đại khoảng 2.500 năm, trang trí hoa văn hình học tinh xảo.',
+      publisher: 'Bảo tàng Quảng Ninh',
+      date: '-500',
+      type: 'Nhạc khí / Nghi lễ',
+      format: 'Đồng thau',
+      language: 'vi',
+      rights: 'Bảo tàng Quảng Ninh — Mọi quyền được bảo lưu',
+      coverage: 'Quảng Ninh, Việt Nam',
+    },
+    lido: {
+      objectWorkType: 'Nhạc khí nghi lễ',
+      classification: 'Đồ đồng thau',
+      measurements: [
+        { dimension: 'Đường kính mặt trống', value: '58', unit: 'cm' },
+        { dimension: 'Chiều cao', value: '43', unit: 'cm' },
+        { dimension: 'Trọng lượng', value: '12', unit: 'kg' },
+      ],
+      eventSet: [
+        {
+          eventType: 'Sản xuất',
+          eventDate: 'Khoảng 500 TCN',
+          eventPlace: 'Miền Bắc Việt Nam',
+          eventDescription: 'Đúc bằng kỹ thuật khuôn đúc hai mảnh',
+        },
+        {
+          eventType: 'Phát hiện',
+          eventDate: '1968',
+          eventPlace: 'Đông Triều, Quảng Ninh',
+        },
+      ],
+      repositoryName: 'Bảo tàng Quảng Ninh',
+      repositoryLocation: 'Hạ Long, Quảng Ninh',
+    },
+    imageUrl: 'https://cdn.baotangquangninh.vn/exhibits/trong-dong-dong-son.jpg',
+    thumbnailUrl:
+      'https://cdn.baotangquangninh.vn/exhibits/thumbs/trong-dong-dong-son.jpg',
+    audioGuideUrl:
+      'https://cdn.baotangquangninh.vn/audio/vi/trong-dong-dong-son.mp3',
+    location: { hall: 'Khu A', section: 'Tiền sử', displayOrder: 1 },
+    tags: ['đồng thau', 'Đông Sơn', 'nhạc khí', 'di tích quốc gia'],
+    featured: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: '2',
+    slug: 'thuyen-doc-moc',
+    dublinCore: {
+      identifier: 'QNM-002',
+      title: 'Thuyền Độc Mộc Hạ Long',
+      creator: 'Ngư dân Hạ Long',
+      subject: ['thuyền', 'hàng hải', 'Hạ Long'],
+      description:
+        'Thuyền độc mộc truyền thống của ngư dân Hạ Long, khoét từ một thân gỗ lớn. Loại thuyền này được sử dụng hàng trăm năm để di chuyển qua các hang động và đảo đá.',
+      publisher: 'Bảo tàng Quảng Ninh',
+      date: '1850',
+      type: 'Phương tiện giao thông thủy',
+      format: 'Gỗ',
+      language: 'vi',
+      rights: 'Bảo tàng Quảng Ninh — Mọi quyền được bảo lưu',
+      coverage: 'Vịnh Hạ Long, Quảng Ninh',
+    },
+    lido: {
+      objectWorkType: 'Phương tiện giao thông',
+      classification: 'Đồ gỗ / Nghề đi biển',
+      measurements: [
+        { dimension: 'Chiều dài', value: '420', unit: 'cm' },
+        { dimension: 'Chiều rộng', value: '65', unit: 'cm' },
+      ],
+      eventSet: [
+        {
+          eventType: 'Chế tạo',
+          eventDate: 'Khoảng 1850',
+          eventPlace: 'Hạ Long, Quảng Ninh',
+          eventDescription: 'Khoét từ gỗ lim nguyên khối',
+        },
+      ],
+      repositoryName: 'Bảo tàng Quảng Ninh',
+      repositoryLocation: 'Hạ Long, Quảng Ninh',
+    },
+    imageUrl: 'https://cdn.baotangquangninh.vn/exhibits/thuyen-doc-moc.jpg',
+    thumbnailUrl:
+      'https://cdn.baotangquangninh.vn/exhibits/thumbs/thuyen-doc-moc.jpg',
+    location: { hall: 'Khu B', section: 'Văn hóa biển', displayOrder: 1 },
+    tags: ['thuyền gỗ', 'Hạ Long', 'ngư nghiệp', 'truyền thống'],
+    featured: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: '3',
+    slug: 'than-co-than-da-quang-ninh',
+    dublinCore: {
+      identifier: 'QNM-003',
+      title: 'Bản Đồ Mỏ Than Cổ Đại',
+      creator: 'Thực dân Pháp / Công nhân mỏ Việt Nam',
+      subject: ['than đá', 'mỏ than', 'lịch sử công nghiệp'],
+      description:
+        'Bản đồ và công cụ khai thác than giai đoạn thuộc địa Pháp (1884-1954). Phản ánh lịch sử khai thác than của Quảng Ninh, một trong những trung tâm công nghiệp than lớn nhất Đông Nam Á.',
+      publisher: 'Bảo tàng Quảng Ninh',
+      date: '1920',
+      type: 'Tài liệu lịch sử / Công cụ lao động',
+      format: 'Giấy / Sắt',
+      language: 'vi',
+      rights: 'Bảo tàng Quảng Ninh — Mọi quyền được bảo lưu',
+      coverage: 'Cẩm Phả, Quảng Ninh',
+    },
+    lido: {
+      objectWorkType: 'Tài liệu / Công cụ khai thác',
+      classification: 'Lịch sử công nghiệp',
+      eventSet: [
+        {
+          eventType: 'Sử dụng',
+          eventDate: '1884–1954',
+          eventPlace: 'Các mỏ than Quảng Ninh',
+          eventDescription: 'Dùng trong quản lý khai thác than thời Pháp thuộc',
+        },
+      ],
+      repositoryName: 'Bảo tàng Quảng Ninh',
+      repositoryLocation: 'Hạ Long, Quảng Ninh',
+    },
+    imageUrl: 'https://cdn.baotangquangninh.vn/exhibits/ban-do-mo-than.jpg',
+    thumbnailUrl:
+      'https://cdn.baotangquangninh.vn/exhibits/thumbs/ban-do-mo-than.jpg',
+    location: { hall: 'Khu C', section: 'Lịch sử cận đại', displayOrder: 2 },
+    tags: ['than đá', 'lịch sử', 'Pháp thuộc', 'công nghiệp'],
+    featured: false,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: '4',
+    slug: 'go-co-hang-dong',
+    dublinCore: {
+      identifier: 'QNM-004',
+      title: 'Gốm Cổ Hang Động Hạ Long',
+      creator: 'Văn hóa Hạ Long cổ đại',
+      subject: ['gốm', 'hang động', 'thời đồ đá mới'],
+      description:
+        'Bộ sưu tập gốm khai quật từ các hang động ven bờ Vịnh Hạ Long, có niên đại 4.000–6.000 năm. Đây là bằng chứng về nền văn hóa Hạ Long — một nền văn hóa tiền sử đặc sắc.',
+      publisher: 'Bảo tàng Quảng Ninh',
+      date: '-4000',
+      type: 'Gốm sứ',
+      format: 'Đất nung',
+      language: 'vi',
+      rights: 'Bảo tàng Quảng Ninh — Mọi quyền được bảo lưu',
+      coverage: 'Vịnh Hạ Long, Quảng Ninh',
+    },
+    lido: {
+      objectWorkType: 'Gốm nghi lễ / sinh hoạt',
+      classification: 'Khảo cổ học',
+      measurements: [
+        { dimension: 'Cao', value: '12–35', unit: 'cm' },
+        { dimension: 'Đường kính miệng', value: '8–28', unit: 'cm' },
+      ],
+      eventSet: [
+        {
+          eventType: 'Khai quật',
+          eventDate: '1995',
+          eventPlace: 'Hang Soi Nhụ, Vịnh Hạ Long',
+          eventDescription: 'Khai quật khảo cổ học do Viện Khảo cổ học Việt Nam thực hiện',
+        },
+      ],
+      repositoryName: 'Bảo tàng Quảng Ninh',
+      repositoryLocation: 'Hạ Long, Quảng Ninh',
+    },
+    imageUrl: 'https://cdn.baotangquangninh.vn/exhibits/gom-co-ha-long.jpg',
+    thumbnailUrl:
+      'https://cdn.baotangquangninh.vn/exhibits/thumbs/gom-co-ha-long.jpg',
+    audioGuideUrl:
+      'https://cdn.baotangquangninh.vn/audio/vi/gom-co-ha-long.mp3',
+    location: { hall: 'Khu A', section: 'Tiền sử', displayOrder: 3 },
+    tags: ['gốm', 'tiền sử', 'Hạ Long', 'khảo cổ'],
+    featured: true,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+  {
+    id: '5',
+    slug: 'ao-dai-quan-lang',
+    dublinCore: {
+      identifier: 'QNM-005',
+      title: 'Áo Dài Truyền Thống Quan Lang',
+      creator: 'Nghệ nhân tỉnh Quảng Ninh',
+      subject: ['áo dài', 'trang phục', 'dân tộc thiểu số'],
+      description:
+        'Trang phục lễ hội truyền thống của quan lang (thủ lĩnh) các dân tộc thiểu số Quảng Ninh thế kỷ 19. Thêu tay bằng chỉ vàng và bạc, thể hiện địa vị xã hội cao.',
+      publisher: 'Bảo tàng Quảng Ninh',
+      date: '1870',
+      type: 'Trang phục',
+      format: 'Lụa / Chỉ thêu',
+      language: 'vi',
+      rights: 'Bảo tàng Quảng Ninh — Mọi quyền được bảo lưu',
+      coverage: 'Quảng Ninh, Việt Nam',
+    },
+    lido: {
+      objectWorkType: 'Trang phục lễ nghi',
+      classification: 'Di sản văn hóa phi vật thể / Trang phục',
+      measurements: [{ dimension: 'Dài', value: '145', unit: 'cm' }],
+      repositoryName: 'Bảo tàng Quảng Ninh',
+      repositoryLocation: 'Hạ Long, Quảng Ninh',
+    },
+    imageUrl: 'https://cdn.baotangquangninh.vn/exhibits/ao-dai-quan-lang.jpg',
+    thumbnailUrl:
+      'https://cdn.baotangquangninh.vn/exhibits/thumbs/ao-dai-quan-lang.jpg',
+    location: { hall: 'Khu D', section: 'Dân tộc học', displayOrder: 1 },
+    tags: ['trang phục', 'dân tộc thiểu số', 'lụa', 'thêu tay'],
+    featured: false,
+    createdAt: '2026-01-01T00:00:00Z',
+    updatedAt: '2026-01-01T00:00:00Z',
+  },
+];

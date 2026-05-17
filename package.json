@@ -2,6 +2,7 @@
   "name": "bao-tang-quang-ninh",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Tham quan thông minh – Bảo tàng Quảng Ninh (VNPT Quảng Ninh, Bid 9.6)",
   "workspaces": [
     "apps/backend",
