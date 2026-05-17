@@ -1,5 +1,9 @@
 BEGIN;
 
+-- Set tenant context so RLS (FORCE ROW LEVEL SECURITY) allows inserts below.
+-- SET LOCAL is transaction-scoped and won't leak across connection reuse.
+SET LOCAL app.tenant_id = '00000000-0000-0000-0000-000000100001';
+
 -- Seed: Quảng Ninh Museum tenant
 INSERT INTO tenants (id, slug, name, locale, timezone)
 VALUES (
