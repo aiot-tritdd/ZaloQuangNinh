@@ -6,12 +6,15 @@ import { paymentsRouter } from './routes/v1/payments';
 import { authRouter } from './routes/v1/auth';
 import { adminRouter } from './routes/v1/admin';
 import { museumRouter } from './routes/v1/museum';
+import { auditLogger } from './middleware/audit';
 import type { Request, Response } from 'express';
+
+const CORS_ORIGINS = (process.env.CORS_ORIGINS ?? 'https://zaloapp.com,https://baotan-qn.vn').split(',');
 
 const app = express();
 
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: CORS_ORIGINS, credentials: true }));
 app.use(
   express.json({
     verify: (req: Request, _res: Response, buf: Buffer) => {
@@ -20,10 +23,12 @@ app.use(
   }),
 );
 
+app.use(auditLogger);
+
 app.use('/api/v1/health', healthRouter);
 app.use('/api/v1/payments', paymentsRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/admin', adminRouter);
-app.use('/api/v1/museum', museumRouter);
+app.use('/api/v1', museumRouter);
 
 export default app;

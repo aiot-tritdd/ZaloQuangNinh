@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  kong:
+    image: kong:3.6
+    environment:
+      KONG_DATABASE: 'off'
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: '0.0.0.0:8001'
+      KONG_PROXY_LISTEN: '0.0.0.0:8000'
+      # TLS 1.3 for external; Kong terminates TLS at this port
+      KONG_SSL_CERT: /certs/server.crt
+      KONG_SSL_CERT_KEY: /certs/server.key
+      KONG_SSL_PROTOCOLS: TLSv1.3
+    ports:
+      - '8000:8000'
+      - '8443:8443'
+      - '127.0.0.1:8001:8001'
+    volumes:
+      - ./kong.yml:/kong/declarative/kong.yml:ro
+      - kong-certs:/certs:ro
+    healthcheck:
+      test: ['CMD', 'kong', 'health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  museum-api:
+    build:
+      context: ../../apps/backend
+      dockerfile: Dockerfile
+    environment:
+      PORT: '3000'
+      NODE_ENV: production
+      CORS_ORIGINS: 'https://zaloapp.com,https://baotan-qn.vn'
+      # Secrets injected at runtime from VNPT Cloud secret manager
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      ZALOPAY_WEBHOOK_SECRET_FILE: /run/secrets/zalopay_secret
+      VNPAY_WEBHOOK_SECRET_FILE: /run/secrets/vnpay_secret
+      LGSP_BASE_URL: 'stub'
+      LGSP_API_KEY_FILE: /run/secrets/lgsp_api_key
+    ports:
+      - '127.0.0.1:3000:3000'
+    restart: unless-stopped
+
+volumes:
+  kong-certs:

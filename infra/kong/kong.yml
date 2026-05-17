@@ -1,0 +1,156 @@
+_format_version: '3.0'
+_transform: true
+
+# ── Services ───────────────────────────────────────────────────────────────
+
+services:
+  - name: museum-api
+    url: http://museum-api:3000
+    tags: [museum]
+
+  - name: payment-router
+    url: http://museum-api:3000
+    tags: [payments]
+
+# ── Routes ────────────────────────────────────────────────────────────────
+
+routes:
+  # Museum API routes — all require JWT
+  - name: artifacts
+    service: museum-api
+    paths: [/api/v1/artifacts]
+    methods: [GET, POST]
+    strip_path: false
+
+  - name: tours
+    service: museum-api
+    paths: [/api/v1/tours]
+    methods: [GET, POST]
+    strip_path: false
+
+  - name: tickets
+    service: museum-api
+    paths: [/api/v1/tickets]
+    methods: [GET, POST]
+    strip_path: false
+
+  - name: visitors
+    service: museum-api
+    paths: [/api/v1/visitors]
+    methods: [GET, POST]
+    strip_path: false
+
+  - name: content
+    service: museum-api
+    paths: [/api/v1/content]
+    methods: [GET, POST]
+    strip_path: false
+
+  # Auth routes — no JWT required (login/refresh)
+  - name: auth
+    service: museum-api
+    paths: [/api/v1/auth]
+    methods: [POST]
+    strip_path: false
+
+  # Health check — no auth
+  - name: health
+    service: museum-api
+    paths: [/api/v1/health]
+    methods: [GET]
+    strip_path: false
+
+  # Payment webhooks — no JWT (provider-signed payloads)
+  - name: payment-webhooks
+    service: payment-router
+    paths: [/api/v1/payments/webhooks]
+    methods: [POST]
+    strip_path: false
+
+  # Payment purchase — requires JWT
+  - name: payment-purchase
+    service: payment-router
+    paths: [/api/v1/payments/purchase]
+    methods: [POST]
+    strip_path: false
+
+# ── Plugins (global) ──────────────────────────────────────────────────────
+
+plugins:
+  # JWT validation on all routes except auth, health, payment webhooks
+  - name: jwt
+    route: artifacts
+    config:
+      key_claim_name: kid
+      claims_to_verify: [exp]
+
+  - name: jwt
+    route: tours
+    config:
+      key_claim_name: kid
+      claims_to_verify: [exp]
+
+  - name: jwt
+    route: tickets
+    config:
+      key_claim_name: kid
+      claims_to_verify: [exp]
+
+  - name: jwt
+    route: visitors
+    config:
+      key_claim_name: kid
+      claims_to_verify: [exp]
+
+  - name: jwt
+    route: content
+    config:
+      key_claim_name: kid
+      claims_to_verify: [exp]
+
+  - name: jwt
+    route: payment-purchase
+    config:
+      key_claim_name: kid
+      claims_to_verify: [exp]
+
+  # Rate limiting — 100 req/min per user, 1000/min per IP
+  - name: rate-limiting
+    config:
+      minute: 100
+      limit_by: consumer
+      policy: local
+      error_code: 429
+      error_message: Rate limit exceeded
+
+  - name: rate-limiting
+    config:
+      minute: 1000
+      limit_by: ip
+      policy: local
+      error_code: 429
+      error_message: Rate limit exceeded
+
+  # CORS allowlist
+  - name: cors
+    config:
+      origins:
+        - https://zaloapp.com
+        - https://baotan-qn.vn
+      methods: [GET, POST, OPTIONS]
+      headers: [Authorization, Content-Type, X-Tenant-Id, X-Client-Context, Idempotency-Key]
+      credentials: true
+      max_age: 3600
+
+  # Request ID for audit trail
+  - name: correlation-id
+    config:
+      header_name: X-Request-Id
+      generator: uuid
+      echo_downstream: true
+
+  # File-log for ATTT Level 2 audit
+  - name: file-log
+    config:
+      path: /var/log/kong/audit.jsonl
+      reopen: true
