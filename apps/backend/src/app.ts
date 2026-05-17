@@ -6,6 +6,7 @@ import { paymentsRouter } from './routes/v1/payments';
 import { authRouter } from './routes/v1/auth';
 import { adminRouter } from './routes/v1/admin';
 import { museumRouter } from './routes/v1/museum';
+import { accountRouter } from './routes/v1/account';
 import { auditLogger } from './middleware/audit';
 import type { Request, Response } from 'express';
 
@@ -30,5 +31,6 @@ app.use('/api/v1/payments', paymentsRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/admin', adminRouter);
 app.use('/api/v1/museum', museumRouter);
+app.use('/api/v1/account', accountRouter);
 
 export default app;
