@@ -1,0 +1,245 @@
+.page {
+  min-height: 100vh;
+  padding: 16px 16px 96px;
+  background: #f4f7fb;
+  color: #142033;
+}
+
+.state-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f4f7fb;
+  color: #4f6077;
+  text-align: center;
+}
+
+.state-error {
+  color: #ba1a1a;
+}
+
+.hero,
+.tour-hero {
+  padding: 24px 18px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1843ef, #00a4b8);
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(24, 67, 239, 0.18);
+}
+
+.hero-title,
+.tour-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.hero-sub,
+.tour-stats {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+}
+
+.section {
+  margin-top: 18px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(20, 32, 51, 0.07);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section h2,
+.section-header h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.tour-list,
+.artifact-list {
+  display: grid;
+  gap: 10px;
+}
+
+.tour-card,
+.artifact-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e3e9f2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  text-align: left;
+}
+
+.tour-card-body,
+.artifact-item-body {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.tour-name,
+.artifact-name {
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.tour-meta,
+.artifact-era,
+.artifact-desc {
+  color: #627187;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.chevron {
+  color: #8290a3;
+  font-size: 22px;
+}
+
+.btn-primary,
+.back-btn,
+.share-btn {
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px 16px;
+  background: #1843ef;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.62;
+}
+
+.page-header {
+  margin-bottom: 14px;
+}
+
+.page-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-header h1 {
+  margin: 14px 0 0;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.back-btn,
+.share-btn {
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #1843ef;
+  box-shadow: 0 4px 16px rgba(20, 32, 51, 0.07);
+}
+
+.artifact-detail {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(20, 32, 51, 0.07);
+}
+
+.artifact-hero {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dbe7ff, #e8f6f4);
+}
+
+.artifact-placeholder-img {
+  display: flex;
+  width: 112px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1843ef;
+  font-weight: 700;
+}
+
+.artifact-info {
+  padding: 18px;
+}
+
+.artifact-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.18;
+}
+
+.artifact-badge {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #1843ef;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.artifact-description {
+  margin: 14px 0 0;
+  color: #4f6077;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.artifact-item-index {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #edf3ff;
+  color: #1843ef;
+  font-weight: 700;
+}
+
+.stat-sep {
+  padding: 0 8px;
+}
+
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  margin: 18px -16px -96px;
+  padding: 12px 16px 24px;
+  background: rgba(244, 247, 251, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.zaui-list-item {
+  cursor: pointer;
+}

@@ -1,0 +1,19 @@
+{
+  "app": {
+    "title": "Quang Ninh Museum",
+    "headerTitle": "Quang Ninh Museum",
+    "headerColor": "#1843EF",
+    "textColor": {
+      "light": "white",
+      "dark": "white"
+    },
+    "leftButton": "back",
+    "statusBar": "normal",
+    "actionBarHidden": false,
+    "hideIOSSafeAreaBottom": false,
+    "hideAndroidBottomNavigationBar": false
+  },
+  "listCSS": [],
+  "listSyncJS": [],
+  "listAsyncJS": []
+}
