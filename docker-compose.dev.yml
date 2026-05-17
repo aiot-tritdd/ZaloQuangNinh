@@ -1,0 +1,30 @@
+version: '3.9'
+
+# Development stack — local PostgreSQL for migration testing.
+# Not for production. VNPT Cloud prod uses a managed PostgreSQL instance.
+#
+# Usage:
+#   docker-compose -f docker-compose.dev.yml up -d
+#   export DATABASE_URL=postgresql://btqn_app:btqn_dev_pass@localhost:5432/bao_tang_qn?sslmode=disable
+#   bash scripts/run-migrations.sh
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bao_tang_qn
+      POSTGRES_USER: btqn_app
+      POSTGRES_PASSWORD: btqn_dev_pass
+    ports:
+      - '5432:5432'
+    volumes:
+      - pg_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U btqn_app -d bao_tang_qn']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pg_dev_data:
