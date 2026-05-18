@@ -926,3 +926,388 @@
 .chat-send-btn:disabled {
   opacity: 0.45;
 }
+
+/* ── Chatbot language switcher & quick-reply chips ── */
+.chat-lang-switcher {
+  display: flex;
+  gap: 4px;
+}
+
+.chat-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 6px;
+}
+
+.chat-chip {
+  padding: 7px 14px;
+  border: 1px solid #1843ef;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: #1843ef;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── Audio speed controls ────────────────────────── */
+.audio-speed-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.audio-speed-label {
+  font-size: 12px;
+  color: #8290a3;
+  font-weight: 600;
+}
+
+.audio-speed-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.audio-speed-btn {
+  padding: 4px 9px;
+  border: 1px solid #e3e9f2;
+  border-radius: 6px;
+  background: #f4f7fb;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4f6077;
+  cursor: pointer;
+}
+
+.audio-speed-btn.active {
+  border-color: #1843ef;
+  background: #edf3ff;
+  color: #1843ef;
+}
+
+/* ── Itinerary offline badge ─────────────────────── */
+.itinerary-route-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  h3 { margin: 0; font-size: 15px; font-weight: 700; }
+}
+
+.itinerary-saved-badge {
+  font-size: 12px;
+  color: #1843ef;
+  background: #edf3ff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ── Pulsing map dot ─────────────────────────────── */
+.map-you-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #1843ef;
+    animation: map-pulse-ring 1.8s ease-out infinite;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #1843ef;
+    border: 2px solid #ffffff;
+  }
+}
+
+@keyframes map-pulse-ring {
+  0%   { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+/* ── Privacy settings ────────────────────────────── */
+.privacy-decree-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #7c5800;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.privacy-decree-icon {
+  font-size: 18px;
+}
+
+.privacy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.privacy-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f4fb;
+
+  &:last-child { border-bottom: none; }
+}
+
+.privacy-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.privacy-item-icon {
+  font-size: 22px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.privacy-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.privacy-item-label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.privacy-item-desc {
+  font-size: 13px;
+  color: #4f6077;
+}
+
+.privacy-retention {
+  font-size: 11px;
+  color: #8290a3;
+  font-style: italic;
+}
+
+.privacy-toggle {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  background: #d0d8e4;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.privacy-toggle.on {
+  background: #1843ef;
+}
+
+.privacy-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+.privacy-toggle.on .privacy-toggle-thumb {
+  transform: translateX(20px);
+}
+
+.privacy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-text-danger {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: none;
+  color: #ba1a1a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #ba1a1a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── Modal overlay (shared) ──────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 32, 51, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 9000;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+  padding: 20px 20px 32px;
+  animation: slide-up 0.22s ease-out;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.modal-msg {
+  font-size: 15px;
+  color: #142033;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions .btn-secondary,
+.modal-actions .btn-danger {
+  flex: 1;
+}
+
+/* ── QR Banking sheet ────────────────────────────── */
+.qr-banking-sheet {
+  padding-top: 14px;
+}
+
+.qr-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.qr-sheet-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.qr-sheet-close {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.qr-banking-code-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.qr-banking-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+}
+
+.qr-banking-placeholder {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  background: #f0f4ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.qr-banking-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1843ef;
+}
+
+.qr-mock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 20px);
+  grid-template-rows: repeat(3, 20px);
+  gap: 4px;
+}
+
+.qr-mock-cell {
+  background: #1843ef;
+  border-radius: 2px;
+}
+
+.qr-waiting-text {
+  text-align: center;
+  font-size: 14px;
+  color: #4f6077;
+  margin: 0 0 6px;
+}
+
+.qr-expiry-text {
+  text-align: center;
+  font-size: 13px;
+  color: #8290a3;
+  margin: 0;
+}
+
+.qr-expired-msg {
+  text-align: center;
+  padding: 20px 0;
+
+  p {
+    font-size: 15px;
+    color: #ba1a1a;
+    margin: 0 0 16px;
+  }
+}
+
+/* ── Home footer ─────────────────────────────────── */
+.home-footer {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 8px;
+}
+
+.home-privacy-link {
+  border: none;
+  background: none;
+  color: #8290a3;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px 12px;
+}

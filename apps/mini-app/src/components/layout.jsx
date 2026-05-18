@@ -15,6 +15,7 @@ import ChatbotPage from "../pages/chatbot";
 import IndoorMapPage from "../pages/indoor-map";
 import HomePage from "../pages/index";
 import ItineraryPage from "../pages/itinerary";
+import PrivacySettingsPage from "../pages/privacy-settings";
 import QrScannerPage from "../pages/qr-scanner";
 import TicketsPage from "../pages/tickets";
 import TourDetailPage from "../pages/tour-detail";
@@ -36,6 +37,7 @@ const Layout = () => {
               <Route path="/itinerary" element={<ItineraryPage />} />
               <Route path="/tickets" element={<TicketsPage />} />
               <Route path="/chatbot" element={<ChatbotPage />} />
+              <Route path="/settings/privacy" element={<PrivacySettingsPage />} />
             </AnimationRoutes>
           </ZMPRouter>
         </SnackbarProvider>

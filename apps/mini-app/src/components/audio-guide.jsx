@@ -3,6 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { LANGUAGES, useI18n } from "../i18n";
 import { analytics } from "../services/analytics";
 
+const SPEEDS = [0.75, 1, 1.25, 1.5];
+
 function formatTime(s) {
   if (!s || isNaN(s)) return "0:00";
   const m = Math.floor(s / 60);
@@ -18,6 +20,7 @@ export default function AudioGuide({ artifactId, audioGuides = {} }) {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [waiting, setWaiting] = useState(false);
+  const [speed, setSpeed] = useState(1);
 
   const audioUrl = audioGuides[selectedLang];
   const hasAny = Object.keys(audioGuides).length > 0;
@@ -44,6 +47,10 @@ export default function AudioGuide({ artifactId, audioGuides = {} }) {
     };
   }, [audioUrl]);
 
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = speed;
+  }, [speed]);
+
   const switchLang = (code) => {
     if (audioRef.current) audioRef.current.pause();
     setSelectedLang(code);
@@ -59,6 +66,7 @@ export default function AudioGuide({ artifactId, audioGuides = {} }) {
       audio.pause();
       setPlaying(false);
     } else {
+      audio.playbackRate = speed;
       audio.play().then(() => {
         setPlaying(true);
         analytics.audioPlay(artifactId, selectedLang);
@@ -105,37 +113,55 @@ export default function AudioGuide({ artifactId, audioGuides = {} }) {
       </div>
 
       {audioUrl ? (
-        <div className="audio-player">
-          <button
-            type="button"
-            className="audio-play-btn"
-            onClick={togglePlay}
-            disabled={waiting}
-            aria-label={playing ? t("audio.pause") : t("audio.play")}
-          >
-            {waiting ? "⏳" : playing ? "⏸" : "▶"}
-          </button>
-
-          <div className="audio-progress-wrap">
-            <div
-              className="audio-progress-track"
-              onClick={handleSeek}
-              role="slider"
-              aria-valuemin={0}
-              aria-valuemax={duration || 0}
-              aria-valuenow={progress}
+        <>
+          <div className="audio-player">
+            <button
+              type="button"
+              className="audio-play-btn"
+              onClick={togglePlay}
+              disabled={waiting}
+              aria-label={playing ? t("audio.pause") : t("audio.play")}
             >
+              {waiting ? "⏳" : playing ? "⏸" : "▶"}
+            </button>
+
+            <div className="audio-progress-wrap">
               <div
-                className="audio-progress-fill"
-                style={{ width: duration ? `${(progress / duration) * 100}%` : "0%" }}
-              />
-            </div>
-            <div className="audio-time-row">
-              <span>{formatTime(progress)}</span>
-              <span>{formatTime(duration)}</span>
+                className="audio-progress-track"
+                onClick={handleSeek}
+                role="slider"
+                aria-valuemin={0}
+                aria-valuemax={duration || 0}
+                aria-valuenow={progress}
+              >
+                <div
+                  className="audio-progress-fill"
+                  style={{ width: duration ? `${(progress / duration) * 100}%` : "0%" }}
+                />
+              </div>
+              <div className="audio-time-row">
+                <span>{formatTime(progress)}</span>
+                <span>{formatTime(duration)}</span>
+              </div>
             </div>
           </div>
-        </div>
+
+          <div className="audio-speed-row">
+            <span className="audio-speed-label">{t("audio.speed")}</span>
+            <div className="audio-speed-btns">
+              {SPEEDS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={`audio-speed-btn${speed === s ? " active" : ""}`}
+                  onClick={() => setSpeed(s)}
+                >
+                  {s}x
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
       ) : (
         <p className="audio-lang-missing">{t("audio.unavailable")}</p>
       )}

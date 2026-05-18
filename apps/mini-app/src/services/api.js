@@ -115,11 +115,16 @@ function demoResponse(path, options) {
   }
   if (method === "POST" && path === "/museum/tickets/order") {
     return {
+      orderId: `demo_${Date.now()}`,
       appTransId: `demo_${Date.now()}`,
       zpToken: null,
       vnpayUrl: null,
-      status: "demo",
+      qrDataUrl: null,
+      status: "pending",
     };
+  }
+  if (method === "GET" && path.match(/^\/museum\/tickets\/order\/[^/]+\/status$/)) {
+    return { paid: false, status: "pending" };
   }
 
   if (path === "/museum/artifacts") return { data: DEMO_ARTIFACTS };
@@ -199,4 +204,7 @@ export const museumApi = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
+
+  // QR Banking — poll for payment confirmation
+  getOrderStatus: (orderId) => apiFetch(`/museum/tickets/order/${orderId}/status`),
 };

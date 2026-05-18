@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Page, useNavigate } from "zmp-ui";
 
-import { useI18n } from "../i18n";
+import { LANGUAGES, useI18n } from "../i18n";
 import { analytics } from "../services/analytics";
 import { museumApi } from "../services/api";
+
+const QUICK_REPLIES_KEYS = ["chat.qr.hours", "chat.qr.tickets", "chat.qr.map", "chat.qr.exhibits"];
 
 function Message({ role, text }) {
   return (
@@ -15,22 +17,24 @@ function Message({ role, text }) {
 
 export default function ChatbotPage() {
   const navigate = useNavigate();
-  const { t, lang } = useI18n();
+  const { t, lang, setLang } = useI18n();
   const [messages, setMessages] = useState([
     { role: "bot", text: t("chat.greeting") },
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [quickRepliesUsed, setQuickRepliesUsed] = useState(false);
   const bottomRef = useRef(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, typing]);
 
-  const send = async () => {
-    const text = input.trim();
+  const send = async (textOverride) => {
+    const text = (textOverride ?? input).trim();
     if (!text) return;
     setInput("");
+    setQuickRepliesUsed(true);
     setMessages((prev) => [...prev, { role: "user", text }]);
     setTyping(true);
     analytics.chatMessage();
@@ -61,7 +65,19 @@ export default function ChatbotPage() {
           {t("common.back")}
         </button>
         <h2 className="page-title">{t("chat.title")}</h2>
-        <div className="page-header-spacer" />
+        <div className="chat-lang-switcher">
+          {LANGUAGES.map(({ code, flag }) => (
+            <button
+              key={code}
+              type="button"
+              className={`lang-flag-btn${lang === code ? " active" : ""}`}
+              onClick={() => setLang(code)}
+              title={code.toUpperCase()}
+            >
+              {flag}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="chat-messages">
@@ -80,6 +96,21 @@ export default function ChatbotPage() {
         <div ref={bottomRef} />
       </div>
 
+      {!quickRepliesUsed && (
+        <div className="chat-quick-replies">
+          {QUICK_REPLIES_KEYS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              className="chat-chip"
+              onClick={() => send(t(key))}
+            >
+              {t(key)}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="chat-input-bar">
         <textarea
           className="chat-input"
@@ -92,7 +123,7 @@ export default function ChatbotPage() {
         <button
           type="button"
           className="chat-send-btn"
-          onClick={send}
+          onClick={() => send()}
           disabled={!input.trim() || typing}
         >
           ➤

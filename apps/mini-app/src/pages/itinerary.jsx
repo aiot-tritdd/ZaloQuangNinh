@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { getItem, setItem, showToast } from "zmp-sdk/apis";
 import { Page, useNavigate } from "zmp-ui";
 
 import { useI18n } from "../i18n";
@@ -7,6 +8,7 @@ import { museumApi } from "../services/api";
 
 const DURATIONS = [30, 60, 120];
 const INTERESTS = ["history", "art", "culture", "nature"];
+const ITINERARY_CACHE_KEY = "btqn_itinerary_cache";
 
 export default function ItineraryPage() {
   const navigate = useNavigate();
@@ -16,6 +18,20 @@ export default function ItineraryPage() {
   const [route, setRoute] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState(null);
+  const [savedIndicator, setSavedIndicator] = useState(false);
+
+  useEffect(() => {
+    getItem({ keys: [ITINERARY_CACHE_KEY] })
+      .then(({ [ITINERARY_CACHE_KEY]: cached }) => {
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          setRoute(parsed.route);
+          setDuration(parsed.duration);
+          setSelectedInterests(parsed.interests || []);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const toggleInterest = (tag) => {
     setSelectedInterests((prev) =>
@@ -29,6 +45,19 @@ export default function ItineraryPage() {
     return t("itinerary.120min");
   };
 
+  const saveOffline = async (result, dur, interests) => {
+    try {
+      await setItem({
+        key: ITINERARY_CACHE_KEY,
+        value: JSON.stringify({ route: result, duration: dur, interests, savedAt: Date.now() }),
+      });
+      setSavedIndicator(true);
+      setTimeout(() => setSavedIndicator(false), 2500);
+    } catch {
+      // offline save is best-effort
+    }
+  };
+
   const handleGenerate = async () => {
     setGenerating(true);
     setError(null);
@@ -39,6 +68,7 @@ export default function ItineraryPage() {
         interests: selectedInterests,
       });
       setRoute(result);
+      await saveOffline(result, duration, selectedInterests);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -94,7 +124,12 @@ export default function ItineraryPage() {
 
       {route && (
         <div className="section itinerary-route">
-          <h3>{t("itinerary.route")}</h3>
+          <div className="itinerary-route-header">
+            <h3>{t("itinerary.route")}</h3>
+            {savedIndicator && (
+              <span className="itinerary-saved-badge">💾 {t("itinerary.savedOffline")}</span>
+            )}
+          </div>
           <div className="artifact-list">
             {(route.artifacts || []).map((a, idx) => (
               <button

@@ -76,9 +76,8 @@ export default function IndoorMapPage() {
                     top: `${position.y}%`,
                   }}
                   title={t("map.yourLocation")}
-                >
-                  📍
-                </div>
+                  aria-label={t("map.yourLocation")}
+                />
               )}
             </>
           )}

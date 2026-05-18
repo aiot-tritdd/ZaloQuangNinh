@@ -111,6 +111,16 @@ export default function HomePage() {
           {t("home.viewAll")}
         </button>
       </section>
+
+      <div className="home-footer">
+        <button
+          className="home-privacy-link"
+          type="button"
+          onClick={() => navigate("/settings/privacy")}
+        >
+          🔒 {t("home.privacy")}
+        </button>
+      </div>
     </Page>
   );
 }
