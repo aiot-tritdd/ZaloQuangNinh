@@ -7,25 +7,41 @@ import {
   ZMPRouter,
 } from "zmp-ui";
 
+import { I18nProvider } from "../i18n";
+import ArTourPage from "../pages/ar-tour";
 import ArtifactDetailPage from "../pages/artifact-detail";
 import ArtifactListPage from "../pages/artifact-list";
+import ChatbotPage from "../pages/chatbot";
+import IndoorMapPage from "../pages/indoor-map";
 import HomePage from "../pages/index";
+import ItineraryPage from "../pages/itinerary";
+import QrScannerPage from "../pages/qr-scanner";
+import TicketsPage from "../pages/tickets";
 import TourDetailPage from "../pages/tour-detail";
 
 const Layout = () => {
   return (
-    <App theme={getSystemInfo().zaloTheme}>
-      <SnackbarProvider>
-        <ZMPRouter>
-          <AnimationRoutes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/artifact-list" element={<ArtifactListPage />} />
-            <Route path="/artifact-detail" element={<ArtifactDetailPage />} />
-            <Route path="/tour-detail" element={<TourDetailPage />} />
-          </AnimationRoutes>
-        </ZMPRouter>
-      </SnackbarProvider>
-    </App>
+    <I18nProvider>
+      <App theme={getSystemInfo().zaloTheme}>
+        <SnackbarProvider>
+          <ZMPRouter>
+            <AnimationRoutes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/artifact-list" element={<ArtifactListPage />} />
+              <Route path="/artifact-detail" element={<ArtifactDetailPage />} />
+              <Route path="/tour-detail" element={<TourDetailPage />} />
+              <Route path="/qr-scanner" element={<QrScannerPage />} />
+              <Route path="/indoor-map" element={<IndoorMapPage />} />
+              <Route path="/ar-tour" element={<ArTourPage />} />
+              <Route path="/itinerary" element={<ItineraryPage />} />
+              <Route path="/tickets" element={<TicketsPage />} />
+              <Route path="/chatbot" element={<ChatbotPage />} />
+            </AnimationRoutes>
+          </ZMPRouter>
+        </SnackbarProvider>
+      </App>
+    </I18nProvider>
   );
 };
+
 export default Layout;

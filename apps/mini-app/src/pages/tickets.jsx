@@ -1,0 +1,134 @@
+import React, { useEffect, useState } from "react";
+import { showToast } from "zmp-sdk/apis";
+import { Page, useNavigate } from "zmp-ui";
+
+import { useI18n } from "../i18n";
+import { analytics } from "../services/analytics";
+import { museumApi } from "../services/api";
+
+const TICKET_TYPES = [
+  { key: "adult", price: 50000, labelKey: "ticket.adult" },
+  { key: "student", price: 25000, labelKey: "ticket.student" },
+  { key: "child", price: 0, labelKey: "ticket.child" },
+];
+
+function fmtVnd(n) {
+  if (n === 0) return "—";
+  return n.toLocaleString("vi-VN") + "₫";
+}
+
+export default function TicketsPage() {
+  const navigate = useNavigate();
+  const { t } = useI18n();
+  const [qty, setQty] = useState({ adult: 1, student: 0, child: 0 });
+  const [paying, setPaying] = useState(false);
+  const [ticketTypes, setTicketTypes] = useState(TICKET_TYPES);
+
+  useEffect(() => {
+    museumApi.getTicketTypes().then((types) => {
+      if (types?.length) setTicketTypes(types);
+    }).catch(() => {});
+  }, []);
+
+  const total = ticketTypes.reduce(
+    (sum, type) => sum + (qty[type.key] || 0) * (type.price || 0),
+    0
+  );
+
+  const changeQty = (key, delta) => {
+    setQty((prev) => ({
+      ...prev,
+      [key]: Math.max(0, (prev[key] || 0) + delta),
+    }));
+  };
+
+  const handlePay = async (method) => {
+    if (total === 0 && Object.values(qty).every((q) => q === 0)) return;
+    setPaying(true);
+    analytics.ticketCheckout(total);
+    try {
+      const order = await museumApi.createTicketOrder({ qty, total });
+      if (method === "zalo") {
+        // ZaloPay integration via zmp.payment — passes order token from backend
+        const { payment } = await import("zmp-sdk/apis");
+        await payment({ appTransId: order.appTransId, token: order.zpToken });
+      } else {
+        // VNPay — redirect to payment URL
+        window.open(order.vnpayUrl, "_blank");
+      }
+      await showToast({ message: "Đặt vé thành công!", type: "success", duration: 3000 });
+      navigate("/");
+    } catch (e) {
+      await showToast({ message: t("common.error") + ": " + e.message, type: "error", duration: 2500 });
+    } finally {
+      setPaying(false);
+    }
+  };
+
+  return (
+    <Page className="page">
+      <div className="page-header page-header-row">
+        <button className="back-btn" type="button" onClick={() => navigate("/")}>
+          {t("common.back")}
+        </button>
+        <h2 className="page-title">{t("ticket.title")}</h2>
+        <div className="page-header-spacer" />
+      </div>
+
+      <div className="section ticket-list">
+        {ticketTypes.map((type) => (
+          <div key={type.key} className="ticket-row">
+            <div className="ticket-info">
+              <span className="ticket-label">{t(type.labelKey)}</span>
+              <span className="ticket-price">
+                {type.price === 0 ? t("ticket.free") : fmtVnd(type.price)}
+              </span>
+            </div>
+            <div className="ticket-qty-ctrl">
+              <button
+                type="button"
+                className="qty-btn"
+                onClick={() => changeQty(type.key, -1)}
+                disabled={!qty[type.key]}
+              >
+                −
+              </button>
+              <span className="qty-value">{qty[type.key] || 0}</span>
+              <button
+                type="button"
+                className="qty-btn"
+                onClick={() => changeQty(type.key, 1)}
+              >
+                +
+              </button>
+            </div>
+          </div>
+        ))}
+
+        <div className="ticket-total-row">
+          <span className="ticket-total-label">{t("ticket.total")}</span>
+          <span className="ticket-total-value">{fmtVnd(total)}</span>
+        </div>
+      </div>
+
+      <div className="action-bar ticket-actions">
+        <button
+          className="btn-primary btn-zalopay"
+          type="button"
+          onClick={() => handlePay("zalo")}
+          disabled={paying || total === 0}
+        >
+          {t("ticket.payZalo")}
+        </button>
+        <button
+          className="btn-secondary btn-vnpay"
+          type="button"
+          onClick={() => handlePay("vnpay")}
+          disabled={paying || total === 0}
+        >
+          {t("ticket.payVnpay")}
+        </button>
+      </div>
+    </Page>
+  );
+}

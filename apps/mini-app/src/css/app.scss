@@ -243,3 +243,686 @@
 .zaui-list-item {
   cursor: pointer;
 }
+
+/* ── Common helpers ──────────────────────────────── */
+.page-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.page-header-spacer {
+  width: 72px;
+}
+
+.error-banner {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #ba1a1a;
+  font-size: 14px;
+}
+
+.form-label {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ── Language bar ────────────────────────────────── */
+.lang-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.lang-flag-btn {
+  padding: 4px 6px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+.lang-flag-btn.active {
+  opacity: 1;
+  border-color: #1843ef;
+  background: #edf3ff;
+}
+
+/* ── Quick actions grid ──────────────────────────── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.quick-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 1px solid #e3e9f2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #142033;
+  cursor: pointer;
+}
+
+.qa-icon {
+  font-size: 24px;
+}
+
+.qa-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ── QR Scanner ──────────────────────────────────── */
+.qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.qr-viewfinder {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  background: #f0f4ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.qr-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #1843ef;
+  border-style: solid;
+}
+.qr-tl { top: 10px; left: 10px; border-width: 3px 0 0 3px; }
+.qr-tr { top: 10px; right: 10px; border-width: 3px 3px 0 0; }
+.qr-bl { bottom: 10px; left: 10px; border-width: 0 0 3px 3px; }
+.qr-br { bottom: 10px; right: 10px; border-width: 0 3px 3px 0; }
+
+.qr-scan-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: #1843ef;
+  animation: scan-sweep 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes scan-sweep {
+  from { top: 10%; }
+  to   { top: 90%; }
+}
+
+.qr-icon {
+  font-size: 56px;
+  color: #8290a3;
+}
+
+.qr-icon-pulse {
+  animation: pulse 1s ease-in-out infinite alternate;
+  opacity: 0.6;
+}
+
+@keyframes pulse {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+
+.qr-instructions {
+  text-align: center;
+  color: #4f6077;
+  font-size: 15px;
+  max-width: 260px;
+}
+
+.qr-error-box {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #ba1a1a;
+  font-size: 14px;
+}
+
+.qr-btn {
+  width: 220px;
+}
+
+/* ── Audio Guide ─────────────────────────────────── */
+.audio-guide {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(20, 32, 51, 0.07);
+}
+
+.audio-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8290a3;
+  font-size: 14px;
+}
+
+.audio-empty-icon {
+  font-size: 22px;
+}
+
+.audio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.audio-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #142033;
+}
+
+.audio-langs {
+  display: flex;
+  gap: 4px;
+}
+
+.audio-lang-btn {
+  padding: 3px 5px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.audio-lang-btn.active {
+  opacity: 1;
+  border-color: #1843ef;
+  background: #edf3ff;
+}
+
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.audio-play-btn {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #1843ef;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.audio-play-btn:disabled {
+  opacity: 0.55;
+}
+
+.audio-progress-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.audio-progress-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #e3e9f2;
+  cursor: pointer;
+  position: relative;
+}
+
+.audio-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #1843ef;
+  transition: width 0.1s linear;
+}
+
+.audio-time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #8290a3;
+}
+
+.audio-lang-missing {
+  font-size: 13px;
+  color: #8290a3;
+  margin: 0;
+}
+
+/* ── Indoor map ──────────────────────────────────── */
+.map-floor-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.floor-tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #e3e9f2;
+  border-radius: 8px;
+  background: #ffffff;
+  font-weight: 700;
+  color: #4f6077;
+}
+
+.floor-tab.active {
+  border-color: #1843ef;
+  background: #edf3ff;
+  color: #1843ef;
+}
+
+.map-canvas {
+  height: 280px;
+  border-radius: 10px;
+  background: #e8f0fe;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4f6077;
+  font-size: 14px;
+  position: relative;
+}
+
+.map-floor-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  background: rgba(255,255,255,0.9);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.map-you-dot {
+  position: absolute;
+  font-size: 24px;
+  transform: translate(-50%, -100%);
+}
+
+.map-ble-error {
+  color: #ba1a1a;
+  text-align: center;
+}
+
+.map-nearby {
+  h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+/* ── AR/VR Tour ──────────────────────────────────── */
+.ar-tour-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ar-tour-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 2px solid #e3e9f2;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.ar-tour-card.selected {
+  border-color: #1843ef;
+  background: #edf3ff;
+}
+
+.ar-tour-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 22px;
+  flex: 0 0 44px;
+}
+
+.ar-tour-label {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ar-tour-check {
+  color: #1843ef;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.ar-viewer-placeholder {
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #0d0d1a;
+  color: #ffffff;
+}
+
+.ar-unavailable-msg {
+  text-align: center;
+}
+
+.ar-unavailable-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.ar-unavailable-sub {
+  color: #8290a3;
+  font-size: 13px;
+}
+
+/* ── Itinerary ───────────────────────────────────── */
+.duration-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.duration-tab {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e3e9f2;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.duration-tab.active {
+  border-color: #1843ef;
+  background: #edf3ff;
+  color: #1843ef;
+}
+
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interest-tag {
+  padding: 8px 14px;
+  border: 2px solid #e3e9f2;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.interest-tag.active {
+  border-color: #1843ef;
+  background: #edf3ff;
+  color: #1843ef;
+  font-weight: 600;
+}
+
+.itinerary-route h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ── Tickets ─────────────────────────────────────── */
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f4fb;
+}
+
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ticket-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ticket-price {
+  font-size: 13px;
+  color: #4f6077;
+}
+
+.ticket-qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e3e9f2;
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:disabled {
+  opacity: 0.35;
+}
+
+.qty-value {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+.ticket-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0 0;
+}
+
+.ticket-total-label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ticket-total-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1843ef;
+}
+
+.ticket-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #1843ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1843ef;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ── Chatbot ─────────────────────────────────────── */
+.chatbot-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 80px;
+  overflow-y: auto;
+}
+
+.chat-msg {
+  display: flex;
+}
+
+.chat-msg-bot {
+  justify-content: flex-start;
+}
+
+.chat-msg-user {
+  justify-content: flex-end;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.chat-msg-bot .chat-bubble {
+  background: #ffffff;
+  border: 1px solid #e3e9f2;
+  color: #142033;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg-user .chat-bubble {
+  background: #1843ef;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-typing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8290a3;
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+.chat-input-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 24px;
+  background: rgba(244, 247, 251, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #e3e9f2;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #e3e9f2;
+  border-radius: 20px;
+  background: #ffffff;
+  font-size: 14px;
+  resize: none;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.chat-send-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #1843ef;
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.45;
+}
