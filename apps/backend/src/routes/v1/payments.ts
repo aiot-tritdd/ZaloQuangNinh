@@ -89,9 +89,16 @@ paymentsRouter.post('/purchase', (req: Request, res: Response) => {
   });
 });
 
+function requireSecret(envVar: string, devFallback: string): string {
+  if (process.env.NODE_ENV === 'production' && !process.env[envVar]) {
+    throw new Error(`${envVar} must be set in production`);
+  }
+  return process.env[envVar] ?? devFallback;
+}
+
 paymentsRouter.post('/webhooks/zalopay', (req: Request, res: Response) => {
   const signature = req.header('x-zalopay-signature');
-  const secret = process.env.ZALOPAY_WEBHOOK_SECRET ?? 'dev-zalopay-secret';
+  const secret = requireSecret('ZALOPAY_WEBHOOK_SECRET', 'dev-zalopay-secret');
 
   if (!signature) {
     return res.status(400).json({ error: 'Missing x-zalopay-signature header' });
@@ -107,7 +114,7 @@ paymentsRouter.post('/webhooks/zalopay', (req: Request, res: Response) => {
 
 paymentsRouter.post('/webhooks/vnpay', (req: Request, res: Response) => {
   const signature = req.header('x-vnpay-signature');
-  const secret = process.env.VNPAY_WEBHOOK_SECRET ?? 'dev-vnpay-secret';
+  const secret = requireSecret('VNPAY_WEBHOOK_SECRET', 'dev-vnpay-secret');
 
   if (!signature) {
     return res.status(400).json({ error: 'Missing x-vnpay-signature header' });
