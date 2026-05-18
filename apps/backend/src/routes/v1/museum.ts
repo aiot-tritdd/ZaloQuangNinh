@@ -20,38 +20,98 @@ function tenantId(req: Request): string {
 const SEED_ARTIFACTS = [
   {
     id: 'a1',
+    qrCode: 'BTQN-A001',
     name: 'Trống đồng Đông Sơn',
     era: 'Thế kỷ 3–2 TCN',
     description:
       'Trống đồng nghi lễ tiêu biểu của văn hóa Đông Sơn, phát hiện tại vùng Quảng Ninh. Hoa văn hình học và cảnh sinh hoạt cộng đồng khắc nổi trên mặt trống.',
+    mediaUrls: {
+      image: '/media/artifacts/a1/image.jpg',
+      thumbnail: '/media/artifacts/a1/thumb.jpg',
+    },
+    audio: {
+      vi: '/media/artifacts/a1/audio_vi.mp3',
+      en: '/media/artifacts/a1/audio_en.mp3',
+      zh: '/media/artifacts/a1/audio_zh.mp3',
+      ko: '/media/artifacts/a1/audio_ko.mp3',
+      ja: '/media/artifacts/a1/audio_ja.mp3',
+    },
   },
   {
     id: 'a2',
+    qrCode: 'BTQN-A002',
     name: 'Bình gốm men ngọc thời Trần',
     era: 'Thế kỷ 13–14',
     description:
       'Bình gốm hoa lam men ngọc thời Trần, sản xuất tại lò gốm Chu Đậu. Nét vẽ hoa sen và rồng mây thể hiện đỉnh cao gốm sứ Đại Việt.',
+    mediaUrls: {
+      image: '/media/artifacts/a2/image.jpg',
+      thumbnail: '/media/artifacts/a2/thumb.jpg',
+    },
+    audio: {
+      vi: '/media/artifacts/a2/audio_vi.mp3',
+      en: '/media/artifacts/a2/audio_en.mp3',
+      zh: '/media/artifacts/a2/audio_zh.mp3',
+      ko: '/media/artifacts/a2/audio_ko.mp3',
+      ja: '/media/artifacts/a2/audio_ja.mp3',
+    },
   },
   {
     id: 'a3',
+    qrCode: 'BTQN-A003',
     name: 'Bia đá Hán Nôm',
     era: 'Thế kỷ 15',
     description:
       'Bia đá khắc chữ Hán Nôm ghi lại sự kiện lịch sử thời Lê Sơ tại Quảng Ninh. Đây là tư liệu quý về lịch sử hành chính địa phương.',
+    mediaUrls: {
+      image: '/media/artifacts/a3/image.jpg',
+      thumbnail: '/media/artifacts/a3/thumb.jpg',
+    },
+    audio: {
+      vi: '/media/artifacts/a3/audio_vi.mp3',
+      en: '/media/artifacts/a3/audio_en.mp3',
+      zh: '/media/artifacts/a3/audio_zh.mp3',
+      ko: '/media/artifacts/a3/audio_ko.mp3',
+      ja: '/media/artifacts/a3/audio_ja.mp3',
+    },
   },
   {
     id: 'a4',
+    qrCode: 'BTQN-A004',
     name: 'Thuyền nan truyền thống Hạ Long',
     era: 'Thế kỷ 19–20',
     description:
       'Thuyền nan được đan từ tre và nứa, sử dụng bởi ngư dân vịnh Hạ Long. Minh chứng cho kỹ thuật thủ công và cuộc sống trên biển đặc trưng vùng Đông Bắc.',
+    mediaUrls: {
+      image: '/media/artifacts/a4/image.jpg',
+      thumbnail: '/media/artifacts/a4/thumb.jpg',
+    },
+    audio: {
+      vi: '/media/artifacts/a4/audio_vi.mp3',
+      en: '/media/artifacts/a4/audio_en.mp3',
+      zh: '/media/artifacts/a4/audio_zh.mp3',
+      ko: '/media/artifacts/a4/audio_ko.mp3',
+      ja: '/media/artifacts/a4/audio_ja.mp3',
+    },
   },
   {
     id: 'a5',
+    qrCode: 'BTQN-A005',
     name: 'Trang phục lễ hội dân tộc Dao',
     era: 'Thế kỷ 20',
     description:
       'Bộ trang phục lễ hội thêu tay của phụ nữ dân tộc Dao Quảng Ninh với họa tiết hình học nhiều màu sắc, thể hiện bản sắc văn hóa phong phú.',
+    mediaUrls: {
+      image: '/media/artifacts/a5/image.jpg',
+      thumbnail: '/media/artifacts/a5/thumb.jpg',
+    },
+    audio: {
+      vi: '/media/artifacts/a5/audio_vi.mp3',
+      en: '/media/artifacts/a5/audio_en.mp3',
+      zh: '/media/artifacts/a5/audio_zh.mp3',
+      ko: '/media/artifacts/a5/audio_ko.mp3',
+      ja: '/media/artifacts/a5/audio_ja.mp3',
+    },
   },
 ];
 
