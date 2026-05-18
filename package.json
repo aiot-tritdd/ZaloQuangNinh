@@ -23,6 +23,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "security:miniapp:audit-gate": "node scripts/miniapp-audit-gate.mjs",
     "prepare": "husky"
   },
   "devDependencies": {

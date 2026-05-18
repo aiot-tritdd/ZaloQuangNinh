@@ -34,10 +34,8 @@ jobs:
       - name: Audit backend workspace
         run: npm audit --audit-level=critical --workspace=apps/backend
 
-      - name: Audit mini-app workspace (moderate documented in .snyk)
-        # zmp-sdk transitive @sentry/browser advisory is moderate severity only.
-        # The accepted-risk entry is recorded in .snyk with expiry 2026-12-31.
-        run: npm audit --audit-level=critical --workspace=apps/mini-app
+      - name: Audit mini-app production deps (regression gate)
+        run: npm run security:miniapp:audit-gate
 
   snyk:
     name: Snyk OSS scan (critical gate)

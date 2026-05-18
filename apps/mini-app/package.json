@@ -25,7 +25,7 @@
     "jotai": "^2.12.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zmp-sdk": "latest",
+    "zmp-sdk": "2.47.2",
     "zmp-ui": "latest"
   },
   "devDependencies": {
