@@ -16,15 +16,16 @@
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "express": "^4.21.2",
     "cors": "^2.8.5",
-    "helmet": "^8.0.0",
     "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "graphql": "^16.14.0",
+    "helmet": "^8.0.0",
     "zod": "^3.24.3"
   },
   "devDependencies": {
-    "@types/express": "^5.0.1",
     "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.15.17",
     "@types/supertest": "^6.0.2",

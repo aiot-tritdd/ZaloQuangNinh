@@ -9,7 +9,7 @@ export const museumRouter = Router();
 
 museumRouter.use(authenticate);
 
-const DEFAULT_TENANT = 'btqn';
+export const DEFAULT_TENANT = 'btqn';
 
 function tenantId(req: Request): string {
   return req.header('X-Tenant-Id') ?? DEFAULT_TENANT;
@@ -65,11 +65,11 @@ const SEED_TOURS = [
   { id: 't2', name: 'Di sản văn hóa phi vật thể', artifactIds: ['a4', 'a5'], durationMin: 30 },
 ];
 
-const artifacts = new Map<
+export const artifacts = new Map<
   string,
   { id: string; tenantId: string; name: string; era: string; description: string }
 >();
-const tours = new Map<
+export const tours = new Map<
   string,
   { id: string; tenantId: string; name: string; artifactIds: string[]; durationMin: number }
 >();
@@ -165,7 +165,7 @@ museumRouter.post('/tours/:id/complete', async (req: Request, res: Response) => 
 
 // ── Tickets ────────────────────────────────────────────────────────────────
 
-const tickets = new Map<
+export const tickets = new Map<
   string,
   {
     id: string;
@@ -230,7 +230,7 @@ museumRouter.post('/tickets', async (req: Request, res: Response) => {
 
 // ── Visitors ───────────────────────────────────────────────────────────────
 
-const visitors = new Map<
+export const visitors = new Map<
   string,
   { id: string; tenantId: string; nationalId: string; name: string; checkedInAt: string }
 >();
@@ -273,7 +273,7 @@ museumRouter.post(
 
 // ── Content ────────────────────────────────────────────────────────────────
 
-const content = new Map<
+export const content = new Map<
   string,
   { id: string; tenantId: string; artifactId: string; locale: string; body: string }
 >();
