@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({headless:true});
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }});
+page.on('console', msg => console.log('CONSOLE', msg.type(), msg.text()));
+page.on('pageerror', err => console.log('PAGEERROR', err.message));
+await page.goto('http://127.0.0.1:3002/', { waitUntil: 'networkidle' });
+const text = await page.locator('body').innerText();
+console.log('BODY_TEXT_START');
+console.log(text.slice(0,1000));
+console.log('BODY_TEXT_END');
+await page.screenshot({ path: 'docs/qa/zal-110/screenshot-root.png', fullPage: true });
+await browser.close();
